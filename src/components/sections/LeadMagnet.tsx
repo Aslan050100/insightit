@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import { Container } from "@/components/shared/Container";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { QuickLeadForm } from "@/components/forms/QuickLeadForm";
 import { pick, type Locale } from "@/lib/i18n";
 import { waMessages } from "@/content/data/contacts";
@@ -24,6 +25,7 @@ export function LeadMagnet({ locale, dict }: { locale: Locale; dict: Dictionary 
                 {m.title}
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-text-muted">{m.desc}</p>
+              <AuditButton locale={locale} place="audit_section" className="mt-6 w-full sm:w-auto" />
             </div>
 
             <div>

@@ -1,14 +1,12 @@
-import { MessageCircle, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/MotionStagger";
 import { MotionReveal } from "@/components/motion/MotionReveal";
-import { buttonVariants } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { slideInRight } from "@/lib/animations";
-import { pick, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
-import { contacts, waMessages } from "@/content/data/contacts";
-import { waLink } from "@/lib/links";
-import { cn } from "@/lib/utils";
 
 export function WebHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const w = dict.websitesPage;
@@ -29,20 +27,9 @@ export function WebHero({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               </p>
             </MotionStaggerItem>
             <MotionStaggerItem>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={waLink(contacts.whatsapp, pick(waMessages.general, locale))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-                >
-                  <MessageCircle size={18} />
-                  {w.ctaPrimary}
-                </a>
-                <a
-                  href="#web-pricing"
-                  className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
-                >
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <AuditButton locale={locale} place="hero" className="w-full sm:w-auto" />
+                <a href="#web-pricing" className={textLinkClass}>
                   {w.ctaSecondary}
                 </a>
               </div>

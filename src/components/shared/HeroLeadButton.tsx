@@ -4,21 +4,14 @@ import { useState, type ReactNode } from "react";
 import { Modal } from "@/components/shared/Modal";
 import { QuickLeadForm } from "@/components/forms/QuickLeadForm";
 import { track } from "@/lib/track";
-import { buttonVariants, type ButtonProps } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
 import type { Dictionary } from "@/content/dictionaries";
 import { type Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
-/**
- * A CTA button that opens a modal with the short name+phone lead form,
- * instead of jumping straight to WhatsApp — used for the hero's audit and
- * demo CTAs (CODEX_TASKS P1-2/P1-3). WhatsApp stays available as a
- * secondary link next to the button, rendered by the caller.
- */
+/** Secondary link that opens a modal with the short name+phone lead form. */
 export function HeroLeadButton({
   locale,
   common,
-  variant = "primary",
   icon,
   label,
   openGoal,
@@ -36,7 +29,6 @@ export function HeroLeadButton({
 }: {
   locale: Locale;
   common: Dictionary["common"];
-  variant?: ButtonProps["variant"];
   icon: ReactNode;
   label: string;
   /** Analytics goal fired when the button opens the modal, e.g. demo_click. */
@@ -63,7 +55,7 @@ export function HeroLeadButton({
           if (openGoal) track(openGoal);
           setOpen(true);
         }}
-        className={cn(buttonVariants({ variant, size: "lg" }))}
+        className={textLinkClass}
       >
         {icon}
         {label}

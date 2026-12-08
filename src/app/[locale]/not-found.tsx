@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
-import { buttonVariants } from "@/components/shared/Button";
-import { cn } from "@/lib/utils";
+import { textLinkClass } from "@/components/shared/Button";
 
 export default function NotFound() {
   return (
@@ -15,7 +14,7 @@ export default function NotFound() {
           </p>
           <Link
             href="/"
-            className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-7")}
+            className={`${textLinkClass} mt-7`}
           >
             На главную
           </Link>

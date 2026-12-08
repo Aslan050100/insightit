@@ -32,5 +32,7 @@ export const clients: Client[] = [
   { name: "ANNC", file: "/clients/annc-kz.webp" },
   { name: "TKS Law", file: "/clients/tks-law.webp" },
   { name: "i-like", file: "/clients/i-like-blog.webp" },
-  { name: "РўРёРЅРµР»СЊ", file: "/clients/xn--e1afkgx8d-xn--p1ai.webp" },
+  { name: "Тинель", file: "/clients/xn--e1afkgx8d-xn--p1ai.webp" },
 ];
+
+export const clientsCount = clients.length;

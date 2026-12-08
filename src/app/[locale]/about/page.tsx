@@ -10,6 +10,7 @@ import { AboutValues } from "@/components/sections/about/AboutValues";
 import { AboutPartners } from "@/components/sections/about/AboutPartners";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { localBusinessJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const generateMetadata = pageMeta(
@@ -41,7 +42,9 @@ export default async function AboutPage({
         eyebrow={dict.aboutPage.eyebrow}
         title={dict.aboutPage.title}
         subtitle={dict.aboutPage.subtitle}
-      />
+      >
+        <AuditButton locale={locale} place="hero" />
+      </PageHero>
       <AboutFounder locale={locale} dict={dict} />
       <AboutTeam locale={locale} dict={dict} />
       <AboutCertificate locale={locale} dict={dict} />

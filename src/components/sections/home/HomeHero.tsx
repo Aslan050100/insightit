@@ -1,4 +1,4 @@
-import { MessageCircle, Video, BadgeCheck, Users, MapPin, CalendarCheck } from "lucide-react";
+import { Video, BadgeCheck, Users, MapPin, CalendarCheck } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { NodeGraph } from "@/components/shared/NodeGraph";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/MotionStagger";
@@ -6,11 +6,11 @@ import { ParallaxLayer } from "@/components/motion/ParallaxLayer";
 import { StatCounter } from "@/components/motion/StatCounter";
 import { TypewriterHeading } from "@/components/motion/TypewriterHeading";
 import { HeroLeadButton } from "@/components/shared/HeroLeadButton";
-import { TrackedLink } from "@/components/shared/TrackedLink";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { pick, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
 import { contacts, waMessages } from "@/content/data/contacts";
-import { waLink } from "@/lib/links";
+import { clientsCount } from "@/content/data/clients";
 
 export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const h = dict.hero;
@@ -45,30 +45,12 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
             </MotionStaggerItem>
 
             <MotionStaggerItem>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <AuditButton locale={locale} place="hero" className="w-full sm:w-auto" />
                 <HeroLeadButton
                   locale={locale}
                   common={dict.common}
-                  variant="primary"
-                  icon={<MessageCircle size={18} />}
-                  label={h.ctaPrimary}
-                  formName="audit"
-                  modalEyebrow={dict.leadMagnet.eyebrow}
-                  modalTitle={dict.leadMagnet.title}
-                  modalDesc={dict.leadMagnet.desc}
-                  namePlaceholder={dict.leadMagnet.namePlaceholder}
-                  phonePlaceholder={dict.leadMagnet.phonePlaceholder}
-                  submitLabel={dict.leadMagnet.submit}
-                  sendingLabel={dict.leadMagnet.sending}
-                  successMessage={dict.leadMagnet.success}
-                  waMessage={pick(waMessages.audit, locale)}
-                  closeLabel={dict.common.close}
-                />
-                <HeroLeadButton
-                  locale={locale}
-                  common={dict.common}
-                  variant="secondary"
-                  icon={<Video size={18} />}
+                  icon={<Video size={16} />}
                   label={h.ctaSecondary}
                   openGoal="demo_click"
                   formName="demo"
@@ -84,19 +66,6 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
                   closeLabel={dict.common.close}
                 />
               </div>
-            </MotionStaggerItem>
-
-            <MotionStaggerItem>
-              <TrackedLink
-                goal="wa_click"
-                trackParams={{ place: "hero" }}
-                href={waLink(contacts.whatsapp, pick(waMessages.audit, locale))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block text-sm text-text-muted underline transition-colors hover:text-text"
-              >
-                {h.ctaWhatsapp}
-              </TrackedLink>
             </MotionStaggerItem>
 
             <MotionStaggerItem>
@@ -116,7 +85,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
                 </span>
                 <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted">
                   <Users size={14} className="text-accent" />
-                  {h.trustClients}
+                  {clientsCount} {h.trustClients}
                 </span>
               </div>
             </MotionStaggerItem>
@@ -139,7 +108,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
 
             <div className="card-surface absolute right-2 top-6 rounded-2xl px-5 py-4">
               <div className="text-gradient font-heading text-3xl font-bold">
-                <StatCounter value={50} suffix="+" />
+                <StatCounter value={clientsCount} />
               </div>
               <p className="mt-1 text-xs text-text-muted">
                 {locale === "ru" ? "компаний нам доверяют" : "компания бізге сенеді"}

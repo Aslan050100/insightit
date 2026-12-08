@@ -30,13 +30,13 @@ export function StickyMobileBar({ locale, dict }: { locale: Locale; dict: Dictio
       <TrackedLink
         goal="wa_click"
         trackParams={{ place: "sticky" }}
-        href={waLink(contacts.whatsapp, pick(waMessages.general, locale))}
+        href={waLink(contacts.whatsapp, pick(waMessages.audit, locale))}
         target="_blank"
         rel="noopener noreferrer"
         className="flex flex-1 flex-col items-center gap-1 border-x border-line py-2.5 text-text-muted transition-colors active:text-text"
       >
         <MessageCircle size={18} className="text-accent" />
-        <span className="text-[11px] font-medium">WhatsApp</span>
+        <span className="text-[11px] font-medium">{locale === "ru" ? "Аудит в WhatsApp" : "WhatsApp аудит"}</span>
       </TrackedLink>
       <Link
         href={localizedHref(locale, "/#contacts")}

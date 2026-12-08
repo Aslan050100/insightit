@@ -3,11 +3,10 @@ import { ArrowUpRight, TrendingUp, ListChecks, MessagesSquare, Bot } from "lucid
 import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { MotionReveal } from "@/components/motion/MotionReveal";
-import { buttonVariants } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
 import { slideInRight } from "@/lib/animations";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
-import { cn } from "@/lib/utils";
 
 export function CrmBand({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const b = dict.crmBand;
@@ -42,7 +41,7 @@ export function CrmBand({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               </p>
               <Link
                 href={localizedHref(locale, "/crm")}
-                className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-7")}
+                className={`${textLinkClass} mt-7 flex w-fit`}
               >
                 {b.cta}
                 <ArrowUpRight size={18} />

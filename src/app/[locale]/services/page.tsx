@@ -1,15 +1,11 @@
 import { notFound } from "next/navigation";
-import { MessageCircle } from "lucide-react";
-import { isLocale, pick } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionaries";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/shared/PageHero";
 import { ServicesDetail } from "@/components/sections/services/ServicesDetail";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
-import { buttonVariants } from "@/components/shared/Button";
-import { contacts, waMessages } from "@/content/data/contacts";
-import { waLink } from "@/lib/links";
-import { cn } from "@/lib/utils";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
@@ -42,15 +38,7 @@ export default async function ServicesPage({
         title={dict.servicesPage.title}
         subtitle={dict.servicesPage.subtitle}
       >
-        <a
-          href={waLink(contacts.whatsapp, pick(waMessages.general, locale))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-        >
-          <MessageCircle size={18} />
-          {dict.common.discussProject}
-        </a>
+        <AuditButton locale={locale} place="hero" />
       </PageHero>
       <ServicesDetail locale={locale} dict={dict} />
       <PartnersMarquee dict={dict} />

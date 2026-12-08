@@ -10,7 +10,9 @@ import { StatsBand } from "@/components/sections/StatsBand";
 import { CasesPreview } from "@/components/sections/home/CasesPreview";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import { ProcessSection } from "@/components/sections/home/ProcessSection";
-import { PricingPreview } from "@/components/sections/home/PricingPreview";
+import { LicensesAndPrice } from "@/components/sections/LicensesAndPrice";
+import { TradeBlock } from "@/components/sections/home/TradeBlock";
+import { WhoWeAre } from "@/components/sections/home/WhoWeAre";
 import { TestimonialsSection } from "@/components/sections/home/TestimonialsSection";
 import { VideoReviews } from "@/components/sections/VideoReviews";
 import { LeadMagnet } from "@/components/sections/LeadMagnet";
@@ -37,14 +39,16 @@ export default async function HomePage({
       <PainSection locale={locale} dict={dict} />
       <LeadMagnet locale={locale} dict={dict} />
       <ServicesPreview locale={locale} dict={dict} />
+      <TradeBlock locale={locale} dict={dict} />
       <CrmBand locale={locale} dict={dict} />
       <StatsBand locale={locale} dict={dict} />
       <CasesPreview locale={locale} dict={dict} />
       <PartnersMarquee dict={dict} />
       <ProcessSection locale={locale} dict={dict} />
-      <PricingPreview locale={locale} dict={dict} />
+      <LicensesAndPrice locale={locale} dict={dict} />
       <TestimonialsSection locale={locale} dict={dict} />
       <VideoReviews locale={locale} dict={dict} />
+      <WhoWeAre locale={locale} dict={dict} />
       <div id="contacts" className="scroll-mt-16">
         <ContactSplit locale={locale} dict={dict} />
         <MapEmbed

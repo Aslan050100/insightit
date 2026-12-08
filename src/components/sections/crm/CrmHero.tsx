@@ -1,14 +1,13 @@
-import { MessageCircle, Check, MapPin } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/MotionStagger";
 import { MotionReveal } from "@/components/motion/MotionReveal";
-import { buttonVariants } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { slideInRight } from "@/lib/animations";
-import { pick, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
-import { contacts, waMessages } from "@/content/data/contacts";
-import { waLink } from "@/lib/links";
-import { cn } from "@/lib/utils";
+import { clientsCount } from "@/content/data/clients";
 
 export function CrmHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const c = dict.crmPage;
@@ -33,20 +32,9 @@ export function CrmHero({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               </p>
             </MotionStaggerItem>
             <MotionStaggerItem>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={waLink(contacts.whatsapp, pick(waMessages.audit, locale))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-                >
-                  <MessageCircle size={18} />
-                  {c.ctaPrimary}
-                </a>
-                <a
-                  href="#crm-pricing"
-                  className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
-                >
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <AuditButton locale={locale} place="hero" className="w-full sm:w-auto" />
+                <a href="#crm-pricing" className={textLinkClass}>
                   {c.ctaSecondary}
                 </a>
               </div>
@@ -83,7 +71,7 @@ export function CrmHero({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 </div>
                 <div className="h-10 w-px bg-line" />
                 <div>
-                  <div className="text-gradient font-heading text-2xl font-bold">50+</div>
+                  <div className="text-gradient font-heading text-2xl font-bold">{clientsCount}</div>
                   <p className="text-xs text-text-faint">
                     {locale === "ru" ? "довольных компаний" : "ризашы компания"}
                   </p>

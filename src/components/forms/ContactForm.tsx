@@ -190,7 +190,7 @@ export function ContactForm({
         type="submit"
         disabled={sending}
         className={cn(
-          buttonVariants({ variant: "primary", size: "lg" }),
+          buttonVariants({ variant: "secondary", size: "lg" }),
           "mt-5 w-full",
           sending && "pointer-events-none opacity-80",
         )}

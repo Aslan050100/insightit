@@ -12,7 +12,7 @@ import { CasesPreview } from "@/components/sections/home/CasesPreview";
 import { FaqSection } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
-import { implementationTiers } from "@/content/data/pricing";
+import { IMPLEMENTATION_PRICE } from "@/content/data/pricing";
 
 const TITLES = {
   ru: "Внедрение Bitrix24 под ключ в Казахстане — от 150 000 ₸",
@@ -34,8 +34,6 @@ export default async function CrmPage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
 
-  const startPrice = implementationTiers.find((t) => t.id === "start")?.priceValue;
-
   return (
     <>
       <JsonLd
@@ -43,7 +41,7 @@ export default async function CrmPage({
           name: TITLES[locale],
           description: DESCRIPTIONS[locale],
           url: `https://insightit.kz/${locale}/crm/`,
-          priceValue: startPrice,
+          priceValue: IMPLEMENTATION_PRICE,
         })}
       />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: dict.nav.crm, path: "crm" }])} />

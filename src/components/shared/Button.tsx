@@ -20,6 +20,10 @@ export const buttonVariants = cva(
   },
 );
 
+/** Style for every action that is not the primary WhatsApp CTA. */
+export const textLinkClass =
+  "inline-flex items-center gap-1.5 text-sm font-medium text-text-muted underline underline-offset-4 transition-colors hover:text-text";
+
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}

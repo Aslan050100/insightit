@@ -4,7 +4,7 @@ import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { slideInLeft, slideInRight } from "@/lib/animations";
-import { buttonVariants } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
 import { services } from "@/content/data/services";
 import { localizedHref, pick, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -43,7 +43,7 @@ export function ServicesDetail({ locale, dict }: { locale: Locale; dict: Diction
                   </p>
                   <Link
                     href={href}
-                    className={cn(buttonVariants({ variant: "secondary", size: "md" }), "mt-6")}
+                    className={cn(textLinkClass, "mt-6 flex w-fit")}
                   >
                     {ctaLabel}
                     <ArrowUpRight size={16} />

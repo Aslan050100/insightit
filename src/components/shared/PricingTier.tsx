@@ -4,7 +4,7 @@ import type { PricingTier as Tier } from "@/content/data/pricing";
 import { contacts } from "@/content/data/contacts";
 import { waLink } from "@/lib/links";
 import { TrackedLink } from "./TrackedLink";
-import { buttonVariants } from "./Button";
+import { textLinkClass } from "./Button";
 import { cn } from "@/lib/utils";
 
 const TARIFF_INTEREST_TEXT: Record<Locale, (name: string) => string> = {
@@ -60,10 +60,7 @@ export function PricingTier({
         href={ctaHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(
-          buttonVariants({ variant: tier.highlighted ? "primary" : "secondary", size: "md" }),
-          "mt-6 w-full",
-        )}
+        className={cn(textLinkClass, "mt-6 self-center")}
       >
         {ctaLabel}
       </TrackedLink>

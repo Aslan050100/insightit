@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { key: "services", href: "/services" },
+  { key: "licenses", href: "/#licenses" },
   { key: "crm", href: "/crm" },
   { key: "websites", href: "/web" },
   { key: "oneC", href: "/1c" },

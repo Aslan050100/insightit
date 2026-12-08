@@ -122,7 +122,7 @@ export function QuickLeadForm({
         type="submit"
         disabled={sending || !name.trim() || !isPhoneComplete(phone)}
         className={cn(
-          buttonVariants({ variant: "primary", size: "lg" }),
+          buttonVariants({ variant: "secondary", size: "lg" }),
           "w-full",
           (sending || !name.trim() || !isPhoneComplete(phone)) && "pointer-events-none opacity-80",
         )}

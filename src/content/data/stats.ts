@@ -1,4 +1,5 @@
 import type { Localized } from "@/lib/i18n";
+import { clientsCount } from "./clients";
 
 export interface Stat {
   value: number;
@@ -9,8 +10,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   {
-    value: 50,
-    suffix: "+",
+    value: clientsCount,
     label: { ru: "компаний нам доверяют", kz: "компания бізге сенеді" },
   },
   {

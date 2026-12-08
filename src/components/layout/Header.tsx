@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X, ArrowUpRight, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { Logo } from "@/components/shared/Logo";
 import { LanguageToggle } from "./LanguageToggle";
@@ -15,11 +15,12 @@ import { telLink, waLink } from "@/lib/links";
 import { localizedHref, pick, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
 import { useScrolled } from "@/hooks/useScrolled";
-import { buttonVariants } from "@/components/shared/Button";
+import { textLinkClass } from "@/components/shared/Button";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { cn } from "@/lib/utils";
 
 const headerIconClass =
-  "flex h-9 w-9 items-center justify-center rounded-full border border-line-strong text-text-muted transition-colors hover:border-accent/40 hover:text-text";
+  "flex h-8 w-8 items-center justify-center rounded-full sm:h-9 sm:w-9 border border-line-strong text-text-muted transition-colors hover:border-accent/40 hover:text-text";
 
 const NAV = [
   { key: "crm", href: "/crm" },
@@ -48,9 +49,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       )}
     >
       <Container>
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <Link href={localizedHref(locale, "/")} aria-label="InsightIT" className="shrink-0">
-            <Logo />
+            <Logo className="[&_img]:h-7 [&>span]:text-base sm:[&_img]:h-9 sm:[&>span]:text-lg" />
           </Link>
 
           <nav className="hidden items-center xl:flex">
@@ -97,16 +98,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </TrackedLink>
             <ThemeToggle />
             <LanguageToggle locale={locale} />
-            <Link
-              href={localizedHref(locale, "/#contacts")}
-              className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-            >
-              {dict.nav.cta}
-              <ArrowUpRight size={16} />
-            </Link>
           </div>
 
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex items-center gap-1 sm:gap-2 xl:hidden">
             <TrackedLink
               goal="tel_click"
               trackParams={{ place: "header" }}
@@ -133,7 +127,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? dict.common.close : dict.common.menu}
               aria-expanded={open}
-              className="rounded-full border border-line-strong p-2 text-text-muted transition-colors hover:text-text"
+              className="rounded-full border border-line-strong p-1.5 sm:p-2 text-text-muted transition-colors hover:text-text"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -171,13 +165,13 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                   <span className="text-sm font-medium text-text-muted">{dict.common.theme}</span>
                   <ThemeToggle />
                 </div>
+                <AuditButton locale={locale} place="menu" className="mt-2 w-full" />
                 <Link
                   href={localizedHref(locale, "/#contacts")}
                   onClick={() => setOpen(false)}
-                  className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-2 w-full")}
+                  className={cn(textLinkClass, "mt-3 self-center")}
                 >
-                  {dict.nav.cta}
-                  <ArrowUpRight size={16} />
+                  {dict.common.leaveRequest}
                 </Link>
               </nav>
             </Container>

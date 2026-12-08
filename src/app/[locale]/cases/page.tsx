@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { CasesGrid } from "@/components/sections/cases/CasesGrid";
 import { ClientLogosWall } from "@/components/sections/cases/ClientLogosWall";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { AuditButton } from "@/components/shared/AuditButton";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const generateMetadata = pageMeta(
@@ -36,7 +37,9 @@ export default async function CasesPage({
         eyebrow={dict.casesPage.eyebrow}
         title={dict.casesPage.title}
         subtitle={dict.casesPage.subtitle}
-      />
+      >
+        <AuditButton locale={locale} place="hero" />
+      </PageHero>
       <CasesGrid locale={locale} />
       <ClientLogosWall dict={dict} />
     </>

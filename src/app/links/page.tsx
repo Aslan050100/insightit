@@ -14,32 +14,17 @@ interface LinkItem {
 
 const LINKS: LinkItem[] = [
   {
-    label: "Конференция CRMConf 2026",
-    sub: "Регистрация",
-    href: "https://crmconf.kz/?utm_source=instagram&utm_medium=referral&utm_campaign=kz_conf_crmconf2026&utm_content=taplink",
-    icon: CalendarDays,
+    label: "Бесплатный аудит",
+    sub: "Напишите нам в WhatsApp",
     highlighted: true,
-  },
-  {
-    label: "Открыть бесплатно Bitrix24",
-    href: "https://www.bitrix24.kz/create.php?p=18219024&_gl=1*1oiyk8q*_gcl_au*MTA4NTAwMjgyOS4xNzg3OTEwOTM2LjE0NTkwMDg4NzUuMTc4OTM2ODA4MC4xNzg5MzY4MDc5LjEyMzA5MTEzNjkuMTc4OTI4MzA5OS4xNzg5MzY4MDc5*_ga*MTQ2MDE1MzQ5NS4xNzM3MzYzODYx*_ga_Z0EJ6SW6G4*czE3ODk2Mjc0NjgkbzQxOSRnMSR0MTc4OTYyNzQ3MiRqNTYkbDAkaDA.",
-    icon: Rocket,
-  },
-  {
-    label: "Цены и тарифы Bitrix24",
-    href: "https://www.bitrix24.kz/prices/?p=18219024&_gl=1*3hbort*_gcl_au*MTA4NTAwMjgyOS4xNzg3OTEwOTM2LjE0NTkwMDg4NzUuMTc4OTM2ODA4MC4xNzg5MzY4MDc5LjEyMzA5MTEzNjkuMTc4OTI4MzA5OS4xNzg5MzY4MDc5*_ga*MTQ2MDE1MzQ5NS4xNzM3MzYzODYx*_ga_Z0EJ6SW6G4*czE3ODk2Mjc0NjgkbzQxOSRnMSR0MTc4OTYyNzQ3MiRqNTYkbDAkaDA.",
-    icon: Tag,
+    href: waLink("77004040032", "Здравствуйте! Я из Instagram, хочу бесплатный аудит."),
+    icon: MessageCircle,
   },
   {
     label: "insightit.kz",
     sub: "Наш сайт",
     href: "https://insightit.kz",
     icon: Globe,
-  },
-  {
-    label: "WhatsApp",
-    href: waLink("77004040032", "Здравствуйте! Я из Instagram, хочу узнать подробнее об InsightIT."),
-    icon: MessageCircle,
   },
   {
     label: "Telegram",
@@ -52,6 +37,22 @@ const LINKS: LinkItem[] = [
     sub: "@insightit.kz",
     href: "https://www.threads.com/@insightit.kz",
     icon: ThreadsIcon,
+  },
+  {
+    label: "Цены и тарифы Bitrix24",
+    href: "https://www.bitrix24.kz/prices/?p=18219024&_gl=1*3hbort*_gcl_au*MTA4NTAwMjgyOS4xNzg3OTEwOTM2LjE0NTkwMDg4NzUuMTc4OTM2ODA4MC4xNzg5MzY4MDc5LjEyMzA5MTEzNjkuMTc4OTI4MzA5OS4xNzg5MzY4MDc5*_ga*MTQ2MDE1MzQ5NS4xNzM3MzYzODYx*_ga_Z0EJ6SW6G4*czE3ODk2Mjc0NjgkbzQxOSRnMSR0MTc4OTYyNzQ3MiRqNTYkbDAkaDA.",
+    icon: Tag,
+  },
+  {
+    label: "Конференция CRMConf 2026",
+    sub: "Регистрация",
+    href: "https://crmconf.kz/?utm_source=instagram&utm_medium=referral&utm_campaign=kz_conf_crmconf2026&utm_content=taplink",
+    icon: CalendarDays,
+  },
+  {
+    label: "Открыть бесплатно Bitrix24",
+    href: "https://www.bitrix24.kz/create.php?p=18219024&_gl=1*1oiyk8q*_gcl_au*MTA4NTAwMjgyOS4xNzg3OTEwOTM2LjE0NTkwMDg4NzUuMTc4OTM2ODA4MC4xNzg5MzY4MDc5LjEyMzA5MTEzNjkuMTc4OTI4MzA5OS4xNzg5MzY4MDc5*_ga*MTQ2MDE1MzQ5NS4xNzM3MzYzODYx*_ga_Z0EJ6SW6G4*czE3ODk2Mjc0NjgkbzQxOSRnMSR0MTc4OTYyNzQ3MiRqNTYkbDAkaDA.",
+    icon: Rocket,
   },
 ];
 

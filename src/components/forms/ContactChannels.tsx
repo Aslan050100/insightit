@@ -6,8 +6,7 @@ import type { Dictionary } from "@/content/dictionaries";
 import { contacts, waMessages } from "@/content/data/contacts";
 import { waLink, telLink, mailLink, tgLink, igLink } from "@/lib/links";
 import { TrackedLink } from "@/components/shared/TrackedLink";
-import { buttonVariants } from "@/components/shared/Button";
-import { cn } from "@/lib/utils";
+import { AuditButton } from "@/components/shared/AuditButton";
 
 const social =
   "flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-text-muted transition-colors hover:border-accent/40 hover:text-text";
@@ -121,17 +120,7 @@ export function ContactChannels({
         </div>
       </div>
 
-      <TrackedLink
-        goal="wa_click"
-        trackParams={{ place: "contacts" }}
-        href={waLink(contacts.whatsapp, pick(waMessages.audit, locale))}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "mt-8 w-full")}
-      >
-        <MessageCircle size={18} />
-        {c.formSubmit}
-      </TrackedLink>
+      <AuditButton locale={locale} place="contacts" className="mt-8 w-full" />
     </div>
   );
 }

@@ -6,11 +6,11 @@ import { pageMeta } from "@/lib/metadata";
 import { ServiceHero } from "@/components/sections/service/ServiceHero";
 import { ServicePains } from "@/components/sections/service/ServicePains";
 import { ServiceFeatures } from "@/components/sections/service/ServiceFeatures";
-import { ServicePricing } from "@/components/sections/service/ServicePricing";
+import { LicensesAndPrice } from "@/components/sections/LicensesAndPrice";
 import { ServiceProcess } from "@/components/sections/service/ServiceProcess";
 import { CasesPreview } from "@/components/sections/home/CasesPreview";
 import { FaqSection } from "@/components/shared/FaqSection";
-import { amocrmTiers } from "@/content/data/pricing";
+import { IMPLEMENTATION_PRICE } from "@/content/data/pricing";
 import { amocrmProcessSteps } from "@/content/data/process";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
@@ -20,8 +20,8 @@ const TITLES = {
   kz: "amoCRM-ді Қазақстанда 7–14 күнде енгізу",
 };
 const DESCRIPTIONS = {
-  ru: "От 120 000 ₸. Внедряем amoCRM под ключ: все каналы продаж в одном окне, WhatsApp и Instagram, автоматизация заявок. Запуск за 7–14 дней, 14 дней бесплатно.",
-  kz: "120 000 ₸-ден. amoCRM-ді кілтпен енгіземіз: барлық сату арнасы бір терезеде, WhatsApp пен Instagram, өтінімдерді автоматтандыру. 7–14 күнде, 14 күн тегін.",
+  ru: "От 150 000 ₸. Внедряем amoCRM под ключ: все каналы продаж в одном окне, WhatsApp и Instagram, автоматизация заявок. Запуск за 7–14 дней, 14 дней бесплатно.",
+  kz: "150 000 ₸-ден. amoCRM-ді кілтпен енгіземіз: барлық сату арнасы бір терезеде, WhatsApp пен Instagram, өтінімдерді автоматтандыру. 7–14 күнде, 14 күн тегін.",
 };
 
 export const generateMetadata = pageMeta("amocrm", TITLES, DESCRIPTIONS);
@@ -36,8 +36,6 @@ export default async function AmoCrmPage({
   const dict = getDictionary(locale);
   const content = dict.amocrmPage;
 
-  const startPrice = amocrmTiers.find((t) => t.id === "amo-start")?.priceValue;
-
   return (
     <>
       <JsonLd
@@ -45,7 +43,7 @@ export default async function AmoCrmPage({
           name: TITLES[locale],
           description: DESCRIPTIONS[locale],
           url: `https://insightit.kz/${locale}/amocrm/`,
-          priceValue: startPrice,
+          priceValue: IMPLEMENTATION_PRICE,
         })}
       />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: dict.nav.amocrm, path: "amocrm" }])} />
@@ -55,7 +53,7 @@ export default async function AmoCrmPage({
         content={content}
         icons={[Filter, MessagesSquare, Bot, BarChart3, Users, Gift]}
       />
-      <ServicePricing locale={locale} dict={dict} content={content} tiers={amocrmTiers} />
+      <LicensesAndPrice locale={locale} dict={dict} id="service-pricing" />
       <ServiceProcess locale={locale} content={content} steps={amocrmProcessSteps} />
       <FaqSection eyebrow={content.faqEyebrow} title={content.faqTitle} items={content.faq} />
       <CasesPreview locale={locale} dict={dict} />
