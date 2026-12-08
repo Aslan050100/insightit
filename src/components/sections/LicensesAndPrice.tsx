@@ -1,18 +1,20 @@
-import { ArrowUpRight, Check, Gift, ShieldCheck } from "lucide-react";
+import { Check, Gift, MessageCircle, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { AuditButton } from "@/components/shared/AuditButton";
 import { textLinkClass } from "@/components/shared/Button";
+import { TrackedLink } from "@/components/shared/TrackedLink";
+import { contacts } from "@/content/data/contacts";
+import { waLink } from "@/lib/links";
 import { type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
 
-const VENDOR_URLS = [
-  "https://www.bitrix24.kz/prices/?p=18219024",
-  "https://www.amocrm.ru/buy/",
-  "https://www.moysklad.kz/subscription/",
-];
+const ASK_PRICE_TEXT: Record<Locale, (name: string) => string> = {
+  ru: (name) => `Здравствуйте! Подскажите цену лицензии ${name}.`,
+  kz: (name) => `Сәлеметсіз бе! ${name} лицензиясының бағасын айтыңызшы.`,
+};
 
 /** One implementation price + vendor licences (Bitrix24, amoCRM, МойСклад). */
 export function LicensesAndPrice({
@@ -63,20 +65,22 @@ export function LicensesAndPrice({
         </MotionReveal>
 
         <div className="mt-5 grid gap-5 md:grid-cols-3">
-          {l.vendors.map((vendor, i) => (
+          {l.vendors.map((vendor) => (
             <div key={vendor.name} className="card-surface flex flex-col rounded-2xl p-6">
               <h3 className="text-lg font-semibold text-text">{vendor.name}</h3>
               <p className="mt-2 flex-1 text-sm text-text-muted">{vendor.desc}</p>
               <p className="mt-4 text-sm font-medium text-text">{l.licenseNote}</p>
-              <a
-                href={VENDOR_URLS[i]}
+              <TrackedLink
+                goal="wa_click"
+                trackParams={{ place: "license" }}
+                href={waLink(contacts.whatsapp, ASK_PRICE_TEXT[locale](vendor.name))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${textLinkClass} mt-3 self-start`}
               >
-                {l.vendorPrices}
-                <ArrowUpRight size={15} />
-              </a>
+                <MessageCircle size={15} />
+                {l.askPrice}
+              </TrackedLink>
             </div>
           ))}
         </div>

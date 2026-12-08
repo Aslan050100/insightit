@@ -11,7 +11,6 @@ import { CasesPreview } from "@/components/sections/home/CasesPreview";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import { ProcessSection } from "@/components/sections/home/ProcessSection";
 import { LicensesAndPrice } from "@/components/sections/LicensesAndPrice";
-import { TradeBlock } from "@/components/sections/home/TradeBlock";
 import { WhoWeAre } from "@/components/sections/home/WhoWeAre";
 import { TestimonialsSection } from "@/components/sections/home/TestimonialsSection";
 import { VideoReviews } from "@/components/sections/VideoReviews";
@@ -39,7 +38,6 @@ export default async function HomePage({
       <PainSection locale={locale} dict={dict} />
       <LeadMagnet locale={locale} dict={dict} />
       <ServicesPreview locale={locale} dict={dict} />
-      <TradeBlock locale={locale} dict={dict} />
       <CrmBand locale={locale} dict={dict} />
       <StatsBand locale={locale} dict={dict} />
       <CasesPreview locale={locale} dict={dict} />
