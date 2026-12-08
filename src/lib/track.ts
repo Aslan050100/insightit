@@ -6,6 +6,16 @@ declare global {
   interface Window {
     ym?: (...args: unknown[]) => void;
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
+/** Meta Pixel "Lead" — call only once the server has confirmed the lead. */
+export function trackMetaLead(): void {
+  try {
+    window.fbq?.("track", "Lead");
+  } catch {
+    // Pixel blocked or not loaded — never break the form for this.
   }
 }
 

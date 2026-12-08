@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
+import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
@@ -25,7 +26,11 @@ export const metadata: Metadata = {
 export default function LinksLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={`${inter.variable} ${manrope.variable}`}>
+      <head>
+        <MetaPixelHead />
+      </head>
       <body className="min-h-screen bg-night text-text antialiased">
+        <MetaPixelNoscript />
         {children}
         <Script
           id="gtag-js"

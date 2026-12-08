@@ -11,6 +11,7 @@ import { GlassFilter } from "@/components/shared/GlassFilter";
 import { UtmCapture } from "@/components/shared/UtmCapture";
 import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 import { organizationJsonLd } from "@/lib/jsonld";
 import { getDictionary } from "@/content/dictionaries";
 import { isLocale, locales, htmlLang, type Locale } from "@/lib/i18n";
@@ -109,8 +110,10 @@ export default async function LocaleLayout({
               "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();",
           }}
         />
+        <MetaPixelHead />
       </head>
       <body className="min-h-screen bg-night text-text antialiased pb-14 xl:pb-0">
+        <MetaPixelNoscript />
         <JsonLd data={organizationJsonLd()} />
         <GlassFilter />
         <UtmCapture />

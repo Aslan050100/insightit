@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Check, Loader2, ArrowRight } from "lucide-react";
 import { submitLead } from "@/lib/lead";
-import { track } from "@/lib/track";
+import { track, trackMetaLead } from "@/lib/track";
 import { formatPhoneMask, isPhoneComplete } from "@/lib/phone";
 import { contacts } from "@/content/data/contacts";
 import { waLink } from "@/lib/links";
@@ -63,6 +63,7 @@ export function QuickLeadForm({
 
     if (res.ok) {
       track("lead_form_submit", { form: formName });
+      trackMetaLead();
       setStatus("success");
       onSuccess?.();
       return;

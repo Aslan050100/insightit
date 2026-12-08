@@ -6,7 +6,7 @@ import { MessageCircle, Check, Loader2, ChevronDown } from "lucide-react";
 import { contacts } from "@/content/data/contacts";
 import { waLink } from "@/lib/links";
 import { submitLead } from "@/lib/lead";
-import { track } from "@/lib/track";
+import { track, trackMetaLead } from "@/lib/track";
 import { formatPhoneMask, isPhoneComplete } from "@/lib/phone";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -61,6 +61,7 @@ export function ContactForm({
 
     if (res.ok) {
       track("lead_form_submit", { form: "contact" });
+      trackMetaLead();
       setStatus("success");
       return;
     }
