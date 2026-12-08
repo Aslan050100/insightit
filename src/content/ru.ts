@@ -8,6 +8,7 @@ export const ru = {
     support: "Тех. поддержка",
     licenses: "Лицензии и цены",
     cases: "Кейсы",
+    reviews: "Отзывы",
     about: "О нас",
     contacts: "Контакты",
     cta: "Начать проект",
@@ -82,7 +83,6 @@ export const ru = {
   whoWeAre: {
     "eyebrow": "InsightIT",
     "title": "Кто мы",
-    "photoPlaceholder": "Фото основателя",
     "teamTitle": "Команда",
     "certTitle": "Сертификат партнёра Bitrix24",
     "certLink": "Карточка партнёра на bitrix24.kz"
@@ -167,11 +167,14 @@ export const ru = {
   },
 
   videoSection: {
-    eyebrow: "Видео-отзывы",
-    title: "Клиенты — о работе с нами",
+    eyebrow: "Видеоотзывы",
+    title: "Отзывы клиентов",
     subtitle:
       "Короткие видео от руководителей компаний, которым мы внедрили CRM, сайты и автоматизацию.",
     watch: "Смотреть",
+    prev: "Предыдущие отзывы",
+    next: "Следующие отзывы",
+    result: "Результат",
   },
 
   leadMagnet: {

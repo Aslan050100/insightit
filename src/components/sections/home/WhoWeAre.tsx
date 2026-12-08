@@ -1,4 +1,4 @@
-import { ArrowUpRight, User } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
@@ -20,11 +20,15 @@ export function WhoWeAre({ locale, dict }: { locale: Locale; dict: Dictionary })
 
         <MotionReveal className="mt-10 grid gap-5 md:mt-12 lg:grid-cols-[1.2fr_1fr]">
           <div className="card-surface flex flex-col gap-6 rounded-3xl p-6 sm:flex-row sm:p-8">
-            {/* Заглушка под фото: заменить на <img>, когда будет снимок. */}
-            <div className="flex aspect-[4/5] w-full max-w-48 shrink-0 flex-col items-center justify-center gap-2 self-center rounded-2xl border border-dashed border-line-strong bg-surface-2 text-text-faint sm:self-start">
-              <User size={36} />
-              <span className="text-xs">{w.photoPlaceholder}</span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/team/aslan.webp"
+              alt={a.founderName}
+              width={440}
+              height={550}
+              loading="lazy"
+              className="aspect-[4/5] h-auto w-full max-w-48 shrink-0 self-center rounded-2xl border border-line object-cover sm:self-start"
+            />
             <div>
               <h3 className="font-heading text-xl font-bold text-text">{a.founderName}</h3>
               <p className="mt-1 text-sm text-accent">{a.founderRole}</p>

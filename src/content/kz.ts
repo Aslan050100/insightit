@@ -10,6 +10,7 @@ export const kz: Dictionary = {
     support: "Техқолдау",
     licenses: "Лицензиялар мен бағалар",
     cases: "Кейстер",
+    reviews: "Пікірлер",
     about: "Біз туралы",
     contacts: "Байланыс",
     cta: "Жобаны бастау",
@@ -84,7 +85,6 @@ export const kz: Dictionary = {
   whoWeAre: {
     "eyebrow": "InsightIT",
     "title": "Біз кімбіз",
-    "photoPlaceholder": "Негізін қалаушының фотосы",
     "teamTitle": "Команда",
     "certTitle": "Bitrix24 серіктесінің сертификаты",
     "certLink": "bitrix24.kz-тегі серіктес картасы"
@@ -170,10 +170,13 @@ export const kz: Dictionary = {
 
   videoSection: {
     eyebrow: "Бейне пікірлер",
-    title: "Клиенттер — бізбен жұмыс туралы",
+    title: "Клиенттердің пікірлері",
     subtitle:
       "CRM, сайт пен автоматтандыру енгізген компания басшыларының қысқа бейнелері.",
     watch: "Қарау",
+    prev: "Алдыңғы пікірлер",
+    next: "Келесі пікірлер",
+    result: "Нәтиже",
   },
 
   leadMagnet: {

@@ -424,7 +424,8 @@ body::after {
    mobile is the only lever we have, so it doesn't sit on top of our own
    sticky call/WhatsApp/request bar (CODEX_TASKS P1-1). */
 @media (max-width: 767px) {
-  .b24-widget-button-shadow {
+  .b24-widget-button-shadow,
+  .b24-widget-button-wrapper {
     display: none !important;
   }
 }

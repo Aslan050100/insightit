@@ -41,11 +41,11 @@ export default async function HomePage({
       <CrmBand locale={locale} dict={dict} />
       <StatsBand locale={locale} dict={dict} />
       <CasesPreview locale={locale} dict={dict} />
+      <VideoReviews locale={locale} dict={dict} />
       <PartnersMarquee dict={dict} />
       <ProcessSection locale={locale} dict={dict} />
       <LicensesAndPrice locale={locale} dict={dict} />
       <TestimonialsSection locale={locale} dict={dict} />
-      <VideoReviews locale={locale} dict={dict} />
       <WhoWeAre locale={locale} dict={dict} />
       <div id="contacts" className="scroll-mt-16">
         <ContactSplit locale={locale} dict={dict} />

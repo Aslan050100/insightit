@@ -29,10 +29,20 @@ const NAV = [
   { key: "amocrm", href: "/amocrm" },
   { key: "support", href: "/support" },
   { key: "cases", href: "/cases" },
+  { key: "reviews", href: "/#reviews" },
   { key: "about", href: "/about" },
 ] as const;
 
-export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function Header({
+  locale,
+  dict,
+  showReviews,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  showReviews: boolean;
+}) {
+  const nav = NAV.filter((item) => item.key !== "reviews" || showReviews);
   const pathname = usePathname();
   const scrolled = useScrolled(8);
   const [open, setOpen] = useState(false);
@@ -55,13 +65,15 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </Link>
 
           <nav className="hidden items-center xl:flex">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.key}
                 href={localizedHref(locale, item.href)}
                 className={cn(
                   "group relative rounded-full px-2.5 py-2 text-center text-sm font-medium leading-tight transition-colors",
                   isActive(item.href) ? "text-text" : "text-text-muted hover:text-text",
+                  // Short labels like «О нас» must not break into two lines.
+                  dict.nav[item.key].length <= 8 && "whitespace-nowrap",
                 )}
               >
                 {dict.nav[item.key]}
@@ -146,7 +158,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             <Container>
               <nav className="flex flex-col gap-1 py-4">
-                {NAV.map((item) => (
+                {nav.map((item) => (
                   <Link
                     key={item.key}
                     href={localizedHref(locale, item.href)}

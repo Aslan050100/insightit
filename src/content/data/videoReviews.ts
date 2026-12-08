@@ -1,49 +1,60 @@
 import type { Localized } from "@/lib/i18n";
 
+/** Текст на двух языках. Обычная строка = один и тот же текст для RU и KZ. */
+export type ReviewText = string | Localized;
+
 export interface VideoReview {
+  /** Уникальный идентификатор латиницей, например "etasa". */
   id: string;
-  author: string;
-  role: Localized;
+  /** true — черновик: на сайт не попадает. */
+  draft?: boolean;
+  /** Имя клиента. */
+  name: string;
+  /** Должность. */
+  role: ReviewText;
   company: string;
-  /** Vertical (9:16) video in /public/videos/. Empty → poster only with a "soon" badge. */
-  src?: string;
-  /** Poster image in /public/videos/. Falls back to a gradient + monogram. */
-  poster?: string;
-  monogram: string;
+  /** Ниша бизнеса. */
+  niche: ReviewText;
+  /** Короткая цитата, 1–2 предложения. */
+  quote: ReviewText;
+  /** Файл "/media/reviews/….mp4" или ссылка на YouTube, Instagram Reels, VK. */
+  video: string;
+  /** Обложка 9:16, например "/media/reviews/etasa.webp". */
+  poster: string;
+  /** Субтитры .vtt (только для своих mp4-файлов). */
+  subtitles?: ReviewText;
+  /** Что внедряли: "Bitrix24", "amoCRM", "МойСклад"… */
+  products: string[];
+  /** Результат одной фразой. */
+  result: ReviewText;
+  /** Дата публикации ГГГГ-ММ-ДД (для поисковиков). */
+  date?: string;
 }
 
 /**
- * NOTE for client: пришлите вертикальные видео-отзывы (Reels, .mp4) —
- * положим их в /public/videos/ и подключим в `src` (+ постер в `poster`).
- * Пока показываем плейсхолдеры с пометкой «скоро».
+ * Как добавить отзыв — см. README, раздел «Как добавить новый видеоотзыв».
+ * Пока здесь нет ни одной записи без `draft: true`, раздел «Отзывы клиентов»
+ * и пункт меню «Отзывы» на сайте не показываются.
  */
 export const videoReviews: VideoReview[] = [
   {
-    id: "v1",
-    author: "Василина",
-    role: { ru: "Директор", kz: "Директор" },
-    company: "Rassada Astana",
-    monogram: "В",
-  },
-  {
-    id: "v2",
-    author: "Зарина",
-    role: { ru: "Менеджер", kz: "Менеджер" },
-    company: "Rabbit Canteen",
-    monogram: "З",
-  },
-  {
-    id: "v3",
-    author: "Арайлым",
-    role: { ru: "Менеджер", kz: "Менеджер" },
-    company: "Dveriline",
-    monogram: "А",
-  },
-  {
-    id: "v4",
-    author: "Отдел продаж",
-    role: { ru: "Руководитель", kz: "Басшы" },
-    company: "Etasa",
-    monogram: "E",
+    id: "example",
+    draft: true,
+    name: "Имя Фамилия",
+    role: { ru: "Должность", kz: "Лауазымы" },
+    company: "Название компании",
+    niche: { ru: "Ниша бизнеса", kz: "Бизнес саласы" },
+    quote: {
+      ru: "Короткая цитата клиента в одно-два предложения.",
+      kz: "Клиенттің бір-екі сөйлемдік қысқа пікірі.",
+    },
+    video: "/media/reviews/example.mp4",
+    poster: "/media/reviews/example.webp",
+    subtitles: "/media/reviews/example.vtt",
+    products: ["Bitrix24"],
+    result: { ru: "Результат одной фразой", kz: "Бір сөйлеммен нәтиже" },
+    date: "2026-01-01",
   },
 ];
+
+export const publishedReviews = videoReviews.filter((review) => !review.draft);

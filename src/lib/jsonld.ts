@@ -104,3 +104,44 @@ export function breadcrumbJsonLd(
     ],
   };
 }
+
+/** schema.org Review for every published video review. No ratings: clients give none. */
+export function reviewsJsonLd(
+  items: {
+    name: string;
+    role: string;
+    company: string;
+    quote: string;
+    poster: string;
+    date?: string;
+    video: { kind: string; src: string };
+  }[],
+) {
+  const absolute = (path: string) => new URL(path, SITE_URL).toString();
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": items.map((item) => ({
+      "@type": "Review",
+      itemReviewed: { "@type": "Organization", name: contacts.brand, url: SITE_URL },
+      author: {
+        "@type": "Person",
+        name: item.name,
+        jobTitle: item.role,
+        worksFor: { "@type": "Organization", name: item.company },
+      },
+      reviewBody: item.quote,
+      ...(item.date ? { datePublished: item.date } : {}),
+      associatedMedia: {
+        "@type": "VideoObject",
+        name: `${item.name}, ${item.company}`,
+        description: item.quote,
+        thumbnailUrl: absolute(item.poster),
+        ...(item.video.kind === "file"
+          ? { contentUrl: absolute(item.video.src) }
+          : { embedUrl: item.video.src }),
+        ...(item.date ? { uploadDate: item.date } : {}),
+      },
+    })),
+  };
+}

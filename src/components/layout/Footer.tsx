@@ -19,6 +19,7 @@ const NAV = [
   { key: "amocrm", href: "/amocrm" },
   { key: "support", href: "/support" },
   { key: "cases", href: "/cases" },
+  { key: "reviews", href: "/#reviews" },
   { key: "about", href: "/about" },
   { key: "contacts", href: "/#contacts" },
 ] as const;
@@ -26,7 +27,15 @@ const NAV = [
 const socialClass =
   "flex h-9 w-9 items-center justify-center rounded-full border border-line-strong text-text-muted transition-colors hover:border-accent/40 hover:text-text";
 
-export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function Footer({
+  locale,
+  dict,
+  showReviews,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  showReviews: boolean;
+}) {
   const year = new Date().getFullYear();
 
   return (
@@ -71,7 +80,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <div className="md:col-span-3">
             <h3 className="text-sm font-semibold text-text">{dict.footer.navTitle}</h3>
             <ul className="mt-4 space-y-2.5">
-              {NAV.map((item) => (
+              {NAV.filter((item) => item.key !== "reviews" || showReviews).map((item) => (
                 <li key={item.key}>
                   <Link
                     href={localizedHref(locale, item.href)}

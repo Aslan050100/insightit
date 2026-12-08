@@ -2,7 +2,6 @@ import { BadgeCheck } from "lucide-react";
 import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { MotionReveal } from "@/components/motion/MotionReveal";
-import { NodeGraph } from "@/components/shared/NodeGraph";
 import { slideInLeft, slideInRight } from "@/lib/animations";
 import { type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -30,17 +29,15 @@ export function AboutFounder({ locale, dict }: { locale: Locale; dict: Dictionar
           </MotionReveal>
 
           <MotionReveal variants={slideInRight}>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-surface-2 to-surface-1">
-              <div className="absolute inset-0 opacity-40">
-                <NodeGraph />
-              </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="flex h-24 w-24 items-center justify-center rounded-full gradient-accent font-heading text-3xl font-bold text-accent-fg">
-                  АА
-                </span>
-                <p className="mt-4 text-sm font-medium text-text">{a.founderName}</p>
-              </div>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/team/aslan-wide.webp"
+              alt={a.founderName}
+              width={720}
+              height={900}
+              loading="lazy"
+              className="mx-auto aspect-[4/5] h-auto w-full max-w-sm rounded-3xl border border-line object-cover"
+            />
           </MotionReveal>
         </div>
       </Container>
