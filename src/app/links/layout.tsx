@@ -19,7 +19,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: "InsightIT — ссылки",
-  description: "Все ссылки InsightIT: WhatsApp, Telegram, сайт, Bitrix24 и конференция.",
+  description: "Все ссылки InsightIT: бесплатный аудит в WhatsApp, сайт, Threads и Bitrix24.",
   robots: { index: false, follow: false },
 };
 
