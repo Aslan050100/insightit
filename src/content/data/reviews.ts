@@ -20,6 +20,8 @@ interface SourceBase {
 interface SourceVideo extends SourceBase {
   name: string;
   video: string;
+  /** Необязательно: ссылка на тот же ролик в Instagram под видео. */
+  instagram?: string;
   /** Без обложки карточка показывает логотип или название компании. */
   poster?: string;
   logo?: string;
@@ -55,6 +57,8 @@ interface Base {
 export interface VideoReview extends Base {
   name: string;
   video: VideoSource;
+  /** Address of the same video in Instagram. */
+  instagram?: string;
   poster?: string;
   logo?: string;
   /** Белый логотип: показать без светлой плашки. */
@@ -127,6 +131,8 @@ function visible<S extends SourceBase, R>(items: S[], map: (item: S, index: numb
 export function getReviews(locale: Locale): Reviews {
   return {
     video: visible(data.video, (item, i) => {
+      const video = parseVideo(item.video, locale);
+      const instagram = item.instagram ? parseVideo(item.instagram, locale) : video;
       if (item.orientation !== "vertical" && item.orientation !== "horizontal") {
         throw new Error(
           `reviews.json → video, запись ${i + 1}: orientation должно быть vertical или horizontal`,
@@ -135,7 +141,8 @@ export function getReviews(locale: Locale): Reviews {
       return {
         ...base(item, "video", i, locale),
         name: item.name,
-        video: parseVideo(item.video, locale),
+        video,
+        instagram: instagram.kind === "instagram" ? instagram.src : undefined,
         poster: item.poster || undefined,
         logo: item.logo || undefined,
         logoOnDark: item.logoOnDark,

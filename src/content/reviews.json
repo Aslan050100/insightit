@@ -2,49 +2,48 @@
   "_readme": "Все отзывы сайта. Как добавить — README.md, раздел «Отзывы». service: bitrix24 | amocrm | 1c | moysklad | web | support или список [\"bitrix24\", \"support\"]. placeholder: true — пометка «Пример»; hidden: true — запись не видна на сайте.",
   "video": [
     {
-      "name": "Камилла",
+      "name": "Камила",
       "company": "Sapa Dent",
-      "role": "",
+      "role": { "ru": "Куратор лечения", "kz": "Емдеу кураторы" },
       "service": ["bitrix24", "support"],
-      "video": "https://www.instagram.com/reel/DhNipOdzsN8/",
-      "poster": "",
-      "logo": "/clients/sapadent-kz.webp",
+      "video": "/reviews/video/sapa-dent.mp4",
+      "poster": "/reviews/video/sapa-dent.webp",
       "orientation": "vertical",
-      "duration": ""
+      "duration": "0:45",
+      "instagram": "https://www.instagram.com/reel/DhNipOdzsN8/"
     },
     {
       "name": "Оралхан",
       "company": "Ornek Decor",
-      "role": "",
+      "role": { "ru": "Директор", "kz": "Директор" },
       "service": ["bitrix24", "moysklad"],
-      "video": "https://www.instagram.com/reel/DhNgm-RI2_M/",
-      "poster": "",
-      "logo": "/clients/ornekdecor-kz.webp",
+      "video": "/reviews/video/ornek-decor.mp4",
+      "poster": "/reviews/video/ornek-decor.webp",
       "orientation": "vertical",
-      "duration": "",
-      "logoOnDark": true
+      "duration": "1:20",
+      "instagram": "https://www.instagram.com/reel/DhNgm-RI2_M/"
     },
     {
       "name": "Арайлым",
       "company": "Dveriline",
       "role": "",
       "service": "bitrix24",
-      "video": "https://www.instagram.com/reel/DguNdAfOfLc/",
-      "poster": "",
-      "logo": "/clients/dveriline-kz.webp",
+      "video": "/reviews/video/dveriline.mp4",
+      "poster": "/reviews/video/dveriline.webp",
       "orientation": "vertical",
-      "duration": ""
+      "duration": "0:21",
+      "instagram": "https://www.instagram.com/reel/DguNdAfOfLc/"
     },
     {
       "name": "Зарина",
       "company": "Rabbit Canteen",
       "role": "",
       "service": "bitrix24",
-      "video": "https://www.instagram.com/reel/DguL-VWhDPG/",
-      "poster": "",
-      "logo": "",
+      "video": "/reviews/video/rabbit-canteen.mp4",
+      "poster": "/reviews/video/rabbit-canteen.webp",
       "orientation": "vertical",
-      "duration": ""
+      "duration": "0:37",
+      "instagram": "https://www.instagram.com/reel/DguL-VWhDPG/"
     }
   ],
   "text": [

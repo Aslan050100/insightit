@@ -68,7 +68,7 @@ vercel --prod        # прод
 - ссылка YouTube / Shorts или VK — играет на сайте;
 - ссылка Instagram (Reels или из кнопки «Поделиться») — по нажатию открывается Instagram.
 
-К своему mp4 можно добавить `"subtitles": "/reviews/video/имя.vtt"`.
+К своему mp4 можно добавить `"instagram"` — ссылку на тот же Reels (появится под видео) и `"subtitles": "/reviews/video/имя.vtt"`.
 
 **Рекомендательное письмо** (`letter`): `signer` (ФИО), `date`, `file` — скан webp/jpg/png/pdf, `"/reviews/letters/имя.webp"`; `preview` — уменьшенная картинка (около 600 px по ширине). Картинка откроется на весь экран, PDF — в новой вкладке. Для PDF без `preview` показывается значок.
 

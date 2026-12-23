@@ -24,7 +24,7 @@ export function VideoReviewCard({
 
   // Instagram's own embed is too wide for a card and often asks to log in,
   // so a Reel opens in Instagram instead of playing here.
-  const instagram = item.video.kind === "instagram";
+  const opensInstagram = item.video.kind === "instagram";
   const posterClass =
     "group absolute inset-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent";
   const poster = (
@@ -65,8 +65,14 @@ export function VideoReviewCard({
           )}
         </span>
       )}
-      <span className="gradient-accent absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-accent-fg shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110">
-        {instagram ? <InstagramIcon size={26} /> : <Play size={22} className="ml-0.5" fill="currentColor" />}
+      <span
+        className={cn(
+          "gradient-accent absolute left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-accent-fg shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110",
+          // Lower on vertical posters, so the button does not cover the face.
+          item.poster && item.vertical ? "top-[68%]" : "top-1/2",
+        )}
+      >
+        {opensInstagram ? <InstagramIcon size={26} /> : <Play size={22} className="ml-0.5" fill="currentColor" />}
       </span>
       {item.duration && (
         <span className="absolute bottom-3 right-3 rounded-md bg-black/70 px-2 py-0.5 text-xs font-medium text-white">
@@ -87,7 +93,7 @@ export function VideoReviewCard({
         {!playing ? (
           <>
             {item.placeholder && <PlaceholderBadge label={t.placeholder} />}
-            {instagram ? (
+            {opensInstagram ? (
               <a
                 href={item.video.src}
                 target="_blank"
@@ -136,9 +142,9 @@ export function VideoReviewCard({
         <p className="mt-1 text-sm text-text-muted">
           {[item.role, item.company].filter(Boolean).join(", ")}
         </p>
-        {instagram && (
+        {item.instagram && (
           <a
-            href={item.video.src}
+            href={item.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(textLinkClass, "mt-2")}
