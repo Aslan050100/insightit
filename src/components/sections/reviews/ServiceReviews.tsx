@@ -23,7 +23,7 @@ export function ServiceReviews({
   const t = dict.reviews;
   const all = getReviews(locale);
   const tagged = [...all.letter, ...all.text, ...all.video].filter(
-    (item) => item.service === service,
+    (item) => item.services.includes(service),
   );
   const real = tagged.filter((item) => !item.placeholder);
   const shown = new Set((real.length > 0 ? real : tagged).slice(0, LIMIT).map((item) => item.id));

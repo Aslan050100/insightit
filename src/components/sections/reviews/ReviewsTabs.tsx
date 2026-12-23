@@ -32,10 +32,10 @@ export function ReviewsTabs({
   const [service, setService] = useState<ReviewService | "all">("all");
 
   const services = REVIEW_SERVICES.filter((s) =>
-    types.some((type) => reviews[type].some((item) => item.service === s)),
+    types.some((type) => reviews[type].some((item) => item.services.includes(s))),
   );
-  const filter = <I extends { service?: ReviewService }>(items: I[]) =>
-    items.filter((item) => service === "all" || item.service === service).slice(0, limit);
+  const filter = <I extends { services: ReviewService[] }>(items: I[]) =>
+    items.filter((item) => service === "all" || item.services.includes(service)).slice(0, limit);
 
   const shown: Reviews = {
     video: filter(reviews.video),

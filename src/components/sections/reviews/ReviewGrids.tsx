@@ -123,8 +123,8 @@ export function LetterGrid({
                     <p className="mt-1 text-sm text-text-muted">{item.signer}</p>
                   )}
                   <p className="text-sm text-text-muted">{item.role}</p>
-                  {item.service && (
-                    <p className="mt-1 text-xs text-accent">{t.services[item.service]}</p>
+                  {item.services.length > 0 && (
+                    <p className="mt-1 text-xs text-accent">{item.services.map((s) => t.services[s]).join(" · ")}</p>
                   )}
                   {item.date && <p className="mt-1 text-xs text-text-muted">{item.date}</p>}
                 </div>

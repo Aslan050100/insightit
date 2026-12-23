@@ -65,9 +65,9 @@ export function TextReviewCard({ item, t }: { item: TextReview; t: Dictionary["r
         </div>
       </div>
 
-      {(item.service || item.date) && (
+      {(item.services.length > 0 || item.date) && (
         <p className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-xs text-text-muted">
-          <span>{item.service && t.services[item.service]}</span>
+          <span>{item.services.map((s) => t.services[s]).join(" · ")}</span>
           <span>{item.date}</span>
         </p>
       )}

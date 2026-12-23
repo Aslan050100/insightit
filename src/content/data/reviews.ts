@@ -14,7 +14,8 @@ interface SourceBase {
   placeholder?: boolean;
   company: string;
   role: Text;
-  service?: string;
+  /** Одна услуга или список. */
+  service?: string | string[];
 }
 interface SourceVideo extends SourceBase {
   name: string;
@@ -45,7 +46,7 @@ interface Base {
   placeholder: boolean;
   company: string;
   role: string;
-  service?: ReviewService;
+  services: ReviewService[];
 }
 export interface VideoReview extends Base {
   name: string;
@@ -87,9 +88,11 @@ const localize = (value: Text, locale: Locale) =>
 function base(item: SourceBase, type: ReviewType, index: number, locale: Locale): Base {
   const where = `reviews.json → ${type}, запись ${index + 1} (${item.company || "без компании"})`;
   if (!item.company) throw new Error(`${where}: не заполнено поле company`);
-  if (item.service && !(REVIEW_SERVICES as readonly string[]).includes(item.service)) {
+  const services = [item.service ?? []].flat().filter(Boolean);
+  const unknown = services.find((s) => !(REVIEW_SERVICES as readonly string[]).includes(s));
+  if (unknown) {
     throw new Error(
-      `${where}: service "${item.service}" — допустимо только ${REVIEW_SERVICES.join(", ")}`,
+      `${where}: service "${unknown}" — допустимо только ${REVIEW_SERVICES.join(", ")}`,
     );
   }
   return {
@@ -97,7 +100,7 @@ function base(item: SourceBase, type: ReviewType, index: number, locale: Locale)
     placeholder: Boolean(item.placeholder),
     company: item.company,
     role: localize(item.role, locale),
-    service: (item.service || undefined) as ReviewService | undefined,
+    services: services as ReviewService[],
   };
 }
 

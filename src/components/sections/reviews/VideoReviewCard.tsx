@@ -119,8 +119,8 @@ export function VideoReviewCard({
             {t.openInstagram}
           </a>
         )}
-        {item.service && (
-          <p className="mt-1 text-xs text-accent">{t.services[item.service]}</p>
+        {item.services.length > 0 && (
+          <p className="mt-1 text-xs text-accent">{item.services.map((s) => t.services[s]).join(" · ")}</p>
         )}
       </div>
     </article>
