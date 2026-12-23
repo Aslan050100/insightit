@@ -33,7 +33,8 @@ interface SourceText extends SourceBase {
   date?: string;
 }
 interface SourceLetter extends SourceBase {
-  signer: string;
+  /** Пусто, если в письме подпись без расшифровки. */
+  signer?: string;
   date?: string;
   file: string;
   preview?: string;
@@ -61,7 +62,7 @@ export interface TextReview extends Base {
   date?: string;
 }
 export interface LetterReview extends Base {
-  signer: string;
+  signer?: string;
   date?: string;
   file: string;
   isPdf: boolean;
@@ -142,7 +143,7 @@ export function getReviews(locale: Locale): Reviews {
       const isPdf = /\.pdf$/i.test(item.file);
       return {
         ...base(item, "letter", i, locale),
-        signer: item.signer,
+        signer: item.signer || undefined,
         date: formatDate(item.date),
         file: item.file,
         isPdf,

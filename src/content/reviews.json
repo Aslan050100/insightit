@@ -70,14 +70,31 @@
   ],
   "letter": [
     {
-      "placeholder": true,
-      "company": "Компания-пример",
-      "signer": "Фамилия Имя Отчество",
-      "role": { "ru": "Должность", "kz": "Лауазымы" },
-      "date": "2026-12-01",
-      "file": "/reviews/letters/example.webp",
-      "preview": "/reviews/letters/example-preview.webp",
-      "service": ""
+      "company": "Connected Home",
+      "signer": "Қуанышбайұлы М.",
+      "role": { "ru": "Генеральный директор", "kz": "Бас директор" },
+      "date": "2026-12-18",
+      "file": "/reviews/letters/connected-home.webp",
+      "preview": "/reviews/letters/connected-home-preview.webp",
+      "service": "bitrix24"
+    },
+    {
+      "company": "MyDent",
+      "signer": "Жарасбаев О. Н.",
+      "role": { "ru": "Директор", "kz": "Директор" },
+      "date": "2026-12-17",
+      "file": "/reviews/letters/mydent.webp",
+      "preview": "/reviews/letters/mydent-preview.webp",
+      "service": "amocrm"
+    },
+    {
+      "company": "Canteen Group",
+      "signer": "",
+      "role": { "ru": "Руководитель", "kz": "Басшы" },
+      "date": "2026-12-10",
+      "file": "/reviews/letters/canteen-group.webp",
+      "preview": "/reviews/letters/canteen-group-preview.webp",
+      "service": "support"
     }
   ]
 }

@@ -117,8 +117,13 @@ export function LetterGrid({
                 )}
                 <div className="px-2 pb-2 pt-4">
                   <h3 className="text-base font-semibold text-text">{item.company}</h3>
-                  <p className="mt-1 text-sm text-text-muted">{item.signer}</p>
+                  {item.signer && (
+                    <p className="mt-1 text-sm text-text-muted">{item.signer}</p>
+                  )}
                   <p className="text-sm text-text-muted">{item.role}</p>
+                  {item.service && (
+                    <p className="mt-1 text-xs text-accent">{t.services[item.service]}</p>
+                  )}
                   {item.date && <p className="mt-1 text-xs text-text-muted">{item.date}</p>}
                 </div>
               </article>
