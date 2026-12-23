@@ -13,12 +13,12 @@ import { VideoReviewCard } from "./VideoReviewCard";
 type T = Dictionary["reviews"];
 
 /** Horizontal videos take two columns, vertical ones take one. */
-export function VideoGrid({ items, t }: { items: VideoReview[]; t: T }) {
+export function VideoGrid({ items, t, className }: { items: VideoReview[]; t: T; className?: string }) {
   // One player at a time: starting a video puts the previous one back to its poster.
   const [playing, setPlaying] = useState<string | null>(null);
 
   return (
-    <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className={cn("grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4", className)}>
       {items.map((item) => (
         <li
           key={item.id}
@@ -36,9 +36,9 @@ export function VideoGrid({ items, t }: { items: VideoReview[]; t: T }) {
   );
 }
 
-export function TextGrid({ items, t }: { items: TextReview[]; t: T }) {
+export function TextGrid({ items, t, className }: { items: TextReview[]; t: T; className?: string }) {
   return (
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className={cn("grid gap-5 md:grid-cols-2 lg:grid-cols-3", className)}>
       {items.map((item) => (
         <li key={item.id}>
           <TextReviewCard item={item} t={t} />
@@ -52,10 +52,12 @@ export function LetterGrid({
   items,
   t,
   closeLabel,
+  className,
 }: {
   items: LetterReview[];
   t: T;
   closeLabel: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState<LetterReview | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -63,7 +65,7 @@ export function LetterGrid({
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className={cn("grid gap-5 sm:grid-cols-2 lg:grid-cols-4", className)}>
         {items.map((item) => {
           const thumb = (
             <>

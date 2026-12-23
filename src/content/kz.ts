@@ -206,6 +206,8 @@ export const kz: Dictionary = {
     },
     empty: "Бұл сүзгі бойынша әзірге пікір жоқ.",
     placeholder: "Үлгі",
+    readMore: "Толық оқу",
+    readLess: "Жию",
     watch: "Бейнені көру",
     openInstagram: "Instagram-да ашу",
     openLetter: "Хатты ашу",

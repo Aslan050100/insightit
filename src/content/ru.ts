@@ -204,6 +204,8 @@ export const ru = {
     },
     empty: "По этому фильтру отзывов пока нет.",
     placeholder: "Пример",
+    readMore: "Читать полностью",
+    readLess: "Свернуть",
     watch: "Смотреть видео",
     openInstagram: "Открыть в Instagram",
     openLetter: "Открыть письмо",

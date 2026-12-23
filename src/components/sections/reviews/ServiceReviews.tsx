@@ -37,12 +37,13 @@ export function ServiceReviews({
     <Section className="border-t border-line">
       <Container>
         <SectionTitle eyebrow={t.eyebrow} title={t.serviceTitle} />
-        <div className="mt-10 space-y-5">
+        {/* `contents` puts cards of all three types into this one grid. */}
+        <div className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {letters.length > 0 && (
-            <LetterGrid items={letters} t={t} closeLabel={dict.common.close} />
+            <LetterGrid className="contents" items={letters} t={t} closeLabel={dict.common.close} />
           )}
-          {texts.length > 0 && <TextGrid items={texts} t={t} />}
-          {videos.length > 0 && <VideoGrid items={videos} t={t} />}
+          {texts.length > 0 && <TextGrid className="contents" items={texts} t={t} />}
+          {videos.length > 0 && <VideoGrid className="contents" items={videos} t={t} />}
         </div>
         <AllReviewsLink locale={locale} label={t.allReviews} />
       </Container>
