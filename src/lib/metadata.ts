@@ -40,6 +40,17 @@ export function pageMeta(
           "x-default": `/ru/${seg}`,
         },
       },
+      // Next.js replaces the layout's openGraph as a whole, so it is repeated
+      // in full: otherwise link previews show the home page's title and text.
+      openGraph: {
+        type: "website",
+        siteName: "InsightIT",
+        title: titles[loc],
+        description: descriptions?.[loc],
+        locale: loc === "kz" ? "kk_KZ" : "ru_RU",
+        url: `/${loc}/${seg}`,
+        images: [{ url: `/og/default-${loc}.png`, width: 1200, height: 630, alt: titles[loc] }],
+      },
     };
   };
 }
