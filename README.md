@@ -63,10 +63,10 @@ vercel --prod        # прод
 
 **Текстовый отзыв** (`text`): `firstName`, `lastName`, `text` (строка или ru/kz), `date` (`ГГГГ-ММ-ДД`), `logo` — файл из `public/reviews/logos/`, путь `"/reviews/logos/имя.webp"`.
 
-**Видео** (`video`): `name`; `duration` (`"1:24"`); `orientation` — `"vertical"` или `"horizontal"`; `poster` — обложка webp, `"/reviews/video/имя.webp"` (720×1280 или 1280×720, обязательна); `video` — одно из:
+**Видео** (`video`): `name`; `duration` (`"1:24"`); `orientation` — `"vertical"` или `"horizontal"`; `poster` — обложка webp, `"/reviews/video/имя.webp"` (720×1280 или 1280×720); без неё карточка показывает `logo` (например `"/clients/имя.webp"`) или название компании; `video` — одно из:
 - `"/reviews/video/имя.mp4"` — свой файл (H.264, до 20–30 МБ), играет на сайте;
 - ссылка YouTube / Shorts или VK — играет на сайте;
-- ссылка Instagram Reels — по нажатию открывается Instagram.
+- ссылка Instagram (Reels или из кнопки «Поделиться») — по нажатию открывается Instagram.
 
 К своему mp4 можно добавить `"subtitles": "/reviews/video/имя.vtt"`.
 

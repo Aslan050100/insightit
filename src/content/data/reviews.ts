@@ -20,7 +20,9 @@ interface SourceBase {
 interface SourceVideo extends SourceBase {
   name: string;
   video: string;
-  poster: string;
+  /** Без обложки карточка показывает логотип или название компании. */
+  poster?: string;
+  logo?: string;
   orientation: string;
   duration?: string;
   /** Необязательно: .vtt для своих mp4. */
@@ -51,7 +53,8 @@ interface Base {
 export interface VideoReview extends Base {
   name: string;
   video: VideoSource;
-  poster: string;
+  poster?: string;
+  logo?: string;
   vertical: boolean;
   duration?: string;
   subtitles?: string;
@@ -129,7 +132,8 @@ export function getReviews(locale: Locale): Reviews {
         ...base(item, "video", i, locale),
         name: item.name,
         video: parseVideo(item.video, locale),
-        poster: item.poster,
+        poster: item.poster || undefined,
+        logo: item.logo || undefined,
         vertical: item.orientation === "vertical",
         duration: item.duration || undefined,
         subtitles: item.subtitles || undefined,

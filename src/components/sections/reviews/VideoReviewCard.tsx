@@ -29,14 +29,37 @@ export function VideoReviewCard({
     "group absolute inset-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent";
   const poster = (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={item.poster}
-        alt={`${item.company} — ${t.altReview}`}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover"
-      />
+      {item.poster ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={item.poster}
+            alt={`${item.company} — ${t.altReview}`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </>
+      ) : (
+        <span className="flex h-full w-full flex-col items-center bg-[linear-gradient(160deg,#1c2a4d,#070b16)] px-5 pt-[24%]">
+          {item.logo ? (
+            <span className="flex h-24 w-full max-w-44 items-center justify-center rounded-2xl bg-white p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.logo}
+                alt={`${item.company} — ${t.altReview}`}
+                loading="lazy"
+                decoding="async"
+                className="max-h-full max-w-full object-contain"
+              />
+            </span>
+          ) : (
+            <span className="flex h-24 items-center text-center text-2xl font-semibold text-white">
+              {item.company}
+            </span>
+          )}
+        </span>
+      )}
       <span className="gradient-accent absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-accent-fg shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110">
         {instagram ? <InstagramIcon size={26} /> : <Play size={22} className="ml-0.5" fill="currentColor" />}
       </span>

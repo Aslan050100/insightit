@@ -36,6 +36,10 @@ export function parseVideo(video: string, locale: Locale): VideoSource {
   }
 
   if (host === "instagram.com") {
+    // Links from Instagram's "Share" button; Instagram redirects them itself.
+    if (parts[0] === "share" && parts.length > 1) {
+      return { kind: "instagram", src: `https://www.instagram.com/${parts.join("/")}/` };
+    }
     const at = parts.findIndex((part) => ["reel", "reels", "p"].includes(part));
     const code = at >= 0 ? parts[at + 1] : undefined;
     if (code) {

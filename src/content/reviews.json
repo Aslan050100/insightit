@@ -2,15 +2,48 @@
   "_readme": "Все отзывы сайта. Как добавить — README.md, раздел «Отзывы». service: bitrix24 | amocrm | 1c | web | support или список [\"bitrix24\", \"support\"]. placeholder: true — пометка «Пример»; hidden: true — запись не видна на сайте.",
   "video": [
     {
-      "placeholder": true,
-      "name": "Имя Фамилия",
-      "company": "Компания-пример",
-      "role": { "ru": "Должность", "kz": "Лауазымы" },
-      "service": "bitrix24",
-      "video": "/reviews/video/example.mp4",
-      "poster": "/reviews/video/example.webp",
+      "name": "Камилла",
+      "company": "Sapa Dent",
+      "role": "",
+      "service": ["bitrix24", "support"],
+      "video": "https://www.instagram.com/share/HmK0kJRiL",
+      "poster": "",
+      "logo": "/clients/sapadent-kz.webp",
       "orientation": "vertical",
-      "duration": "0:04"
+      "duration": ""
+    },
+    {
+      "name": "Оралхан",
+      "company": "Ornek Decor",
+      "role": "",
+      "service": "",
+      "video": "https://www.instagram.com/share/KYRLhiNCN",
+      "poster": "",
+      "logo": "",
+      "orientation": "vertical",
+      "duration": ""
+    },
+    {
+      "name": "Арайлым",
+      "company": "Dveriline",
+      "role": "",
+      "service": "",
+      "video": "https://www.instagram.com/share/NYjQGdn4M",
+      "poster": "",
+      "logo": "/clients/dveriline-kz.webp",
+      "orientation": "vertical",
+      "duration": ""
+    },
+    {
+      "name": "Зарина",
+      "company": "Daily Canteen",
+      "role": "",
+      "service": "",
+      "video": "https://www.instagram.com/share/FTdwlLnUn",
+      "poster": "",
+      "logo": "",
+      "orientation": "vertical",
+      "duration": ""
     }
   ],
   "text": [
