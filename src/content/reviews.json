@@ -1,5 +1,5 @@
 {
-  "_readme": "Все отзывы сайта. Как добавить — README.md, раздел «Отзывы». service: bitrix24 | amocrm | 1c | web | support или список [\"bitrix24\", \"support\"]. placeholder: true — пометка «Пример»; hidden: true — запись не видна на сайте.",
+  "_readme": "Все отзывы сайта. Как добавить — README.md, раздел «Отзывы». service: bitrix24 | amocrm | 1c | moysklad | web | support или список [\"bitrix24\", \"support\"]. placeholder: true — пометка «Пример»; hidden: true — запись не видна на сайте.",
   "video": [
     {
       "name": "Камилла",
@@ -16,18 +16,19 @@
       "name": "Оралхан",
       "company": "Ornek Decor",
       "role": "",
-      "service": "bitrix24",
+      "service": ["bitrix24", "moysklad"],
       "video": "https://www.instagram.com/reel/DhNgm-RI2_M/",
       "poster": "",
-      "logo": "",
+      "logo": "/clients/ornekdecor-kz.webp",
       "orientation": "vertical",
-      "duration": ""
+      "duration": "",
+      "logoOnDark": true
     },
     {
       "name": "Арайлым",
       "company": "Dveriline",
       "role": "",
-      "service": "",
+      "service": "bitrix24",
       "video": "https://www.instagram.com/reel/DguNdAfOfLc/",
       "poster": "",
       "logo": "/clients/dveriline-kz.webp",
@@ -36,9 +37,9 @@
     },
     {
       "name": "Зарина",
-      "company": "Daily Canteen",
+      "company": "Rabbit Canteen",
       "role": "",
-      "service": "",
+      "service": "bitrix24",
       "video": "https://www.instagram.com/reel/DguL-VWhDPG/",
       "poster": "",
       "logo": "",

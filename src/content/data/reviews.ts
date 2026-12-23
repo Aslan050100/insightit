@@ -23,6 +23,8 @@ interface SourceVideo extends SourceBase {
   /** Без обложки карточка показывает логотип или название компании. */
   poster?: string;
   logo?: string;
+  /** Белый логотип: показать без светлой плашки. */
+  logoOnDark?: boolean;
   orientation: string;
   duration?: string;
   /** Необязательно: .vtt для своих mp4. */
@@ -55,6 +57,8 @@ export interface VideoReview extends Base {
   video: VideoSource;
   poster?: string;
   logo?: string;
+  /** Белый логотип: показать без светлой плашки. */
+  logoOnDark?: boolean;
   vertical: boolean;
   duration?: string;
   subtitles?: string;
@@ -134,6 +138,7 @@ export function getReviews(locale: Locale): Reviews {
         video: parseVideo(item.video, locale),
         poster: item.poster || undefined,
         logo: item.logo || undefined,
+        logoOnDark: item.logoOnDark,
         vertical: item.orientation === "vertical",
         duration: item.duration || undefined,
         subtitles: item.subtitles || undefined,

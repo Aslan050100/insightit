@@ -43,7 +43,12 @@ export function VideoReviewCard({
       ) : (
         <span className="flex h-full w-full flex-col items-center bg-[linear-gradient(160deg,#1c2a4d,#070b16)] px-5 pt-[24%]">
           {item.logo ? (
-            <span className="flex h-24 w-full max-w-44 items-center justify-center rounded-2xl bg-white p-4">
+            <span
+              className={cn(
+                "flex h-24 w-full max-w-44 items-center justify-center",
+                !item.logoOnDark && "rounded-2xl bg-white p-4",
+              )}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.logo}

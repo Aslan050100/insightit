@@ -201,6 +201,7 @@ export const kz: Dictionary = {
       bitrix24: "Битрикс24",
       amocrm: "amoCRM",
       "1c": "1С",
+      moysklad: "МойСклад",
       web: "Сайттар",
       support: "Қолдау",
     },

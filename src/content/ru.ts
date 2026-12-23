@@ -199,6 +199,7 @@ export const ru = {
       bitrix24: "Битрикс24",
       amocrm: "amoCRM",
       "1c": "1С",
+      moysklad: "МойСклад",
       web: "Сайты",
       support: "Поддержка",
     },
