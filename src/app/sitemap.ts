@@ -6,7 +6,7 @@ const SITE_URL = "https://insightit.kz";
 
 /** Route segments (no leading/trailing slash), "" = locale root. Keep in sync
  * with the pages under src/app/[locale]/. */
-const PAGES = ["", "crm", "1c", "amocrm", "web", "support", "about", "services", "cases"];
+const PAGES = ["", "crm", "1c", "amocrm", "web", "support", "about", "services", "cases", "reviews"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ["ru", "kz"] as const;

@@ -13,7 +13,6 @@ import { ProcessSection } from "@/components/sections/home/ProcessSection";
 import { LicensesAndPrice } from "@/components/sections/LicensesAndPrice";
 import { WhoWeAre } from "@/components/sections/home/WhoWeAre";
 import { TestimonialsSection } from "@/components/sections/home/TestimonialsSection";
-import { VideoReviews } from "@/components/sections/VideoReviews";
 import { LeadMagnet } from "@/components/sections/LeadMagnet";
 import { ContactSplit } from "@/components/sections/contacts/ContactSplit";
 import { MapEmbed } from "@/components/sections/contacts/MapEmbed";
@@ -41,7 +40,6 @@ export default async function HomePage({
       <CrmBand locale={locale} dict={dict} />
       <StatsBand locale={locale} dict={dict} />
       <CasesPreview locale={locale} dict={dict} />
-      <VideoReviews locale={locale} dict={dict} />
       <PartnersMarquee dict={dict} />
       <ProcessSection locale={locale} dict={dict} />
       <LicensesAndPrice locale={locale} dict={dict} />

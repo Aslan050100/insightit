@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
+import { PromoBanner } from "@/components/layout/PromoBanner";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
@@ -14,8 +15,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 import { organizationJsonLd } from "@/lib/jsonld";
 import { clientsCount } from "@/content/data/clients";
-import { publishedReviews } from "@/content/data/videoReviews";
+import { licensePricing } from "@/content/data/licenses";
 import { getDictionary } from "@/content/dictionaries";
+import { isPromoActive } from "@/lib/promo";
 import { isLocale, locales, htmlLang, type Locale } from "@/lib/i18n";
 
 const inter = Inter({
@@ -97,7 +99,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const showReviews = publishedReviews.length > 0;
 
   return (
     <html
@@ -121,9 +122,17 @@ export default async function LocaleLayout({
         <GlassFilter />
         <UtmCapture />
         <ScrollProgress />
-        <Header locale={locale} dict={dict} showReviews={showReviews} />
+        <PromoBanner
+          locale={locale}
+          t={dict.promoBanner}
+          activeAtBuild={{
+            bitrix24: isPromoActive(licensePricing.bitrix24.promo.endsAt),
+            amocrm: isPromoActive(licensePricing.amocrm.promo.endsAt),
+          }}
+        />
+        <Header locale={locale} dict={dict} />
         <PageTransition>{children}</PageTransition>
-        <Footer locale={locale} dict={dict} showReviews={showReviews} />
+        <Footer locale={locale} dict={dict} />
         <StickyMobileBar locale={locale} dict={dict} />
         <Script id="bitrix24-crm-widget" strategy="afterInteractive">
           {`(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.kz/b27351276/crm/site_button/loader_1_56dniu.js');`}

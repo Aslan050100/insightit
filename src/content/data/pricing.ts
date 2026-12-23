@@ -12,9 +12,6 @@ export interface PricingTier {
   highlighted?: boolean;
 }
 
-/** The one public price for CRM implementation, in tenge. */
-export const IMPLEMENTATION_PRICE = 150000;
-
 /** Website development packages (with timeline in the tagline). */
 export const websiteTiers: PricingTier[] = [
   {
@@ -134,45 +131,5 @@ export const supportTiers: PricingTier[] = [
       { ru: "Выделенный специалист", kz: "Бөлінген маман" },
       { ru: "Индивидуальные условия", kz: "Жеке шарттар" },
     ],
-  },
-];
-
-export interface LicenseTier {
-  id: string;
-  name: Localized;
-  /** Discounted monthly price (when paid for a year). */
-  price: Localized;
-  /** Same value as `price`, in tenge — for computed totals (CODEX_TASKS P1-4). */
-  priceValue: number;
-  /** Regular month-to-month price, shown struck-through. */
-  priceOld: Localized;
-  users: Localized;
-}
-
-/** Bitrix24 license tiers (paid separately). Prices show the −20% annual deal. */
-export const licenseTiers: LicenseTier[] = [
-  {
-    id: "basic",
-    name: { ru: "Базовый", kz: "Базалық" },
-    price: { ru: "10 400 ₸/мес", kz: "10 400 ₸/ай" },
-    priceValue: 10400,
-    priceOld: { ru: "13 000 ₸/мес", kz: "13 000 ₸/ай" },
-    users: { ru: "до 5 пользователей", kz: "5 пайдаланушыға дейін" },
-  },
-  {
-    id: "standard",
-    name: { ru: "Стандартный", kz: "Стандартты" },
-    price: { ru: "30 400 ₸/мес", kz: "30 400 ₸/ай" },
-    priceValue: 30400,
-    priceOld: { ru: "38 000 ₸/мес", kz: "38 000 ₸/ай" },
-    users: { ru: "до 50 пользователей", kz: "50 пайдаланушыға дейін" },
-  },
-  {
-    id: "pro",
-    name: { ru: "Профессиональный", kz: "Кәсіби" },
-    price: { ru: "60 800 ₸/мес", kz: "60 800 ₸/ай" },
-    priceValue: 60800,
-    priceOld: { ru: "76 000 ₸/мес", kz: "76 000 ₸/ай" },
-    users: { ru: "до 100 пользователей", kz: "100 пайдаланушыға дейін" },
   },
 ];

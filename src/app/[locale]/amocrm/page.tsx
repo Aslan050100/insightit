@@ -6,11 +6,15 @@ import { pageMeta } from "@/lib/metadata";
 import { ServiceHero } from "@/components/sections/service/ServiceHero";
 import { ServicePains } from "@/components/sections/service/ServicePains";
 import { ServiceFeatures } from "@/components/sections/service/ServiceFeatures";
-import { LicensesAndPrice } from "@/components/sections/LicensesAndPrice";
+import { PricingFrame } from "@/components/sections/pricing/PricingFrame";
+import { AmoCalculator } from "@/components/sections/pricing/AmoCalculator";
+import { ServiceReviews } from "@/components/sections/reviews/ServiceReviews";
+import { ContactSplit } from "@/components/sections/contacts/ContactSplit";
 import { ServiceProcess } from "@/components/sections/service/ServiceProcess";
 import { CasesPreview } from "@/components/sections/home/CasesPreview";
 import { FaqSection } from "@/components/shared/FaqSection";
-import { IMPLEMENTATION_PRICE } from "@/content/data/pricing";
+import { licensePricing } from "@/content/data/licenses";
+import { isPromoActive } from "@/lib/promo";
 import { amocrmProcessSteps } from "@/content/data/process";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
@@ -20,8 +24,8 @@ const TITLES = {
   kz: "amoCRM-ді Қазақстанда 7–14 күнде енгізу",
 };
 const DESCRIPTIONS = {
-  ru: "От 150 000 ₸. Внедряем amoCRM под ключ: все каналы продаж в одном окне, WhatsApp и Instagram, автоматизация заявок. Запуск за 7–14 дней, 14 дней бесплатно.",
-  kz: "150 000 ₸-ден. amoCRM-ді кілтпен енгіземіз: барлық сату арнасы бір терезеде, WhatsApp пен Instagram, өтінімдерді автоматтандыру. 7–14 күнде, 14 күн тегін.",
+  ru: "Внедряем amoCRM под ключ: все каналы продаж в одном окне, WhatsApp и Instagram, автоматизация заявок. Запуск за 7–14 дней, 14 дней бесплатно.",
+  kz: "amoCRM-ді кілтпен енгіземіз: барлық сату арнасы бір терезеде, WhatsApp пен Instagram, өтінімдерді автоматтандыру. 7–14 күнде, 14 күн тегін.",
 };
 
 export const generateMetadata = pageMeta("amocrm", TITLES, DESCRIPTIONS);
@@ -43,7 +47,6 @@ export default async function AmoCrmPage({
           name: TITLES[locale],
           description: DESCRIPTIONS[locale],
           url: `https://insightit.kz/${locale}/amocrm/`,
-          priceValue: IMPLEMENTATION_PRICE,
         })}
       />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: dict.nav.amocrm, path: "amocrm" }])} />
@@ -53,10 +56,25 @@ export default async function AmoCrmPage({
         content={content}
         icons={[Filter, MessagesSquare, Bot, BarChart3, Users, Gift]}
       />
-      <LicensesAndPrice locale={locale} dict={dict} id="service-pricing" />
+      <PricingFrame
+        id="service-pricing"
+        title={dict.licensePricing.amoTitle}
+        subtitle={dict.licensePricing.amoSubtitle}
+        dict={dict}
+      >
+        <AmoCalculator
+          locale={locale}
+          t={dict.licensePricing}
+          promoAtBuild={isPromoActive(licensePricing.amocrm.promo.endsAt)}
+        />
+      </PricingFrame>
       <ServiceProcess locale={locale} content={content} steps={amocrmProcessSteps} />
       <FaqSection eyebrow={content.faqEyebrow} title={content.faqTitle} items={content.faq} />
       <CasesPreview locale={locale} dict={dict} />
+      <ServiceReviews locale={locale} dict={dict} service="amocrm" />
+      <div id="contacts" className="scroll-mt-16">
+        <ContactSplit locale={locale} dict={dict} />
+      </div>
     </>
   );
 }

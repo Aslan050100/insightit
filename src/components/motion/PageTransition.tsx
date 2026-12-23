@@ -14,7 +14,10 @@ import { useEffect, type ReactNode } from "react";
  *  smooth` so there's no visible scroll animation. */
 function ScrollToTop() {
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    // A link like /crm#crm-pricing must land on its section, not at the top.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
   return null;
 }

@@ -26,6 +26,20 @@ export function LeadMagnet({ locale, dict }: { locale: Locale; dict: Dictionary 
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-text-muted">{m.desc}</p>
               <AuditButton locale={locale} place="audit_section" className="mt-6 w-full sm:w-auto" />
+              <div className="mt-6 flex max-w-md items-center gap-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/team/aslan.jpg"
+                  alt={`${dict.director.name}, ${dict.director.role}`}
+                  width={64}
+                  height={80}
+                  loading="lazy"
+                  className="h-20 w-16 shrink-0 rounded-xl border border-line object-cover"
+                />
+                <p className="text-sm font-medium leading-relaxed text-text">
+                  {dict.director.auditNote}
+                </p>
+              </div>
             </div>
 
             <div>

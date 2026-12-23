@@ -1,0 +1,73 @@
+{
+  "_readme": "Все цены лицензий и акции сайта. Цены — итоговые, в тенге, только цифры без пробелов. endsAt — последний день акции (ГГГГ-ММ-ДД, время Казахстана): на следующий день акционные цены и баннер скрываются сами.",
+  "bitrix24": {
+    "promo": {
+      "endsAt": "2026-12-31",
+      "discountPercent": 30
+    },
+    "defaultTier": "standard",
+    "tiers": [
+      {
+        "id": "basic",
+        "name": { "ru": "Базовый", "kz": "Базалық" },
+        "users": 5,
+        "storageTb": 1,
+        "monthly": 15080,
+        "yearlyPerMonth": 15080,
+        "yearlyPromoPerMonth": 10556
+      },
+      {
+        "id": "standard",
+        "name": { "ru": "Стандартный", "kz": "Стандартты" },
+        "users": 50,
+        "storageTb": 5,
+        "monthly": 44080,
+        "yearlyPerMonth": 44080,
+        "yearlyPromoPerMonth": 30856
+      },
+      {
+        "id": "professional",
+        "name": { "ru": "Профессиональный", "kz": "Кәсіби" },
+        "users": 100,
+        "storageTb": 10,
+        "monthly": 88160,
+        "yearlyPerMonth": 88160,
+        "yearlyPromoPerMonth": 61712
+      }
+    ]
+  },
+  "amocrm": {
+    "_readme": "pricePerUserMonth — цена за одного пользователя в месяц. Пока стоит null, калькулятор показывает «Цена по запросу». Впишите число, например 5000.",
+    "promo": {
+      "endsAt": "2026-12-31",
+      "upgradeFrom": "advanced",
+      "upgradeTo": "professional",
+      "upgradeMinMonths": 12
+    },
+    "defaultTier": "advanced",
+    "defaultUsers": 5,
+    "defaultMonths": 12,
+    "terms": [
+      { "months": 6, "giftMonths": 0 },
+      { "months": 12, "giftMonths": 3 },
+      { "months": 24, "giftMonths": 7 }
+    ],
+    "tiers": [
+      {
+        "id": "basic",
+        "name": { "ru": "Базовый", "kz": "Базалық" },
+        "pricePerUserMonth": null
+      },
+      {
+        "id": "advanced",
+        "name": { "ru": "Расширенный", "kz": "Кеңейтілген" },
+        "pricePerUserMonth": null
+      },
+      {
+        "id": "professional",
+        "name": { "ru": "Профессиональный", "kz": "Кәсіби" },
+        "pricePerUserMonth": null
+      }
+    ]
+  }
+}

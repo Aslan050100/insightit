@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/i18n";
 
 export type VideoSource = {
   kind: "file" | "youtube" | "instagram" | "vk";
-  /** For "file" — the video itself, otherwise the player URL for an <iframe>. */
+  /** "file" — the video itself, "instagram" — the post to open in Instagram,
+   * otherwise the player URL for an <iframe>. */
   src: string;
 };
 
@@ -39,7 +40,7 @@ export function parseVideo(video: string, locale: Locale): VideoSource {
     const code = at >= 0 ? parts[at + 1] : undefined;
     if (code) {
       const type = parts[at] === "p" ? "p" : "reel";
-      return { kind: "instagram", src: `https://www.instagram.com/${type}/${code}/embed/` };
+      return { kind: "instagram", src: `https://www.instagram.com/${type}/${code}/` };
     }
   }
 

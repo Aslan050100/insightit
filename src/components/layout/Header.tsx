@@ -29,20 +29,17 @@ const NAV = [
   { key: "amocrm", href: "/amocrm" },
   { key: "support", href: "/support" },
   { key: "cases", href: "/cases" },
-  { key: "reviews", href: "/#reviews" },
+  { key: "reviews", href: "/reviews" },
   { key: "about", href: "/about" },
 ] as const;
 
 export function Header({
   locale,
   dict,
-  showReviews,
 }: {
   locale: Locale;
   dict: Dictionary;
-  showReviews: boolean;
 }) {
-  const nav = NAV.filter((item) => item.key !== "reviews" || showReviews);
   const pathname = usePathname();
   const scrolled = useScrolled(8);
   const [open, setOpen] = useState(false);
@@ -65,7 +62,7 @@ export function Header({
           </Link>
 
           <nav className="hidden items-center xl:flex">
-            {nav.map((item) => (
+            {NAV.map((item) => (
               <Link
                 key={item.key}
                 href={localizedHref(locale, item.href)}
@@ -158,7 +155,7 @@ export function Header({
           >
             <Container>
               <nav className="flex flex-col gap-1 py-4">
-                {nav.map((item) => (
+                {NAV.map((item) => (
                   <Link
                     key={item.key}
                     href={localizedHref(locale, item.href)}

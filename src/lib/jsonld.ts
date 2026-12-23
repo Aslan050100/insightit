@@ -2,17 +2,24 @@ import { contacts } from "@/content/data/contacts";
 import { pick, type Locale } from "@/lib/i18n";
 
 const SITE_URL = "https://insightit.kz";
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /** Organization JSON-LD — rendered on every page (CODEX_TASKS P1-6). */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: contacts.brand,
+    legalName: "ТОО «InsightIT»",
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-icon.webp`,
     telephone: contacts.phone,
-    sameAs: [`https://instagram.com/${contacts.instagram}`, `https://t.me/${contacts.telegram}`],
+    sameAs: [
+      `https://instagram.com/${contacts.instagram}`,
+      `https://www.threads.com/@${contacts.instagram}`,
+      `https://t.me/${contacts.telegram}`,
+    ],
     areaServed: "Kazakhstan",
   };
 }
@@ -105,43 +112,16 @@ export function breadcrumbJsonLd(
   };
 }
 
-/** schema.org Review for every published video review. No ratings: clients give none. */
-export function reviewsJsonLd(
-  items: {
-    name: string;
-    role: string;
-    company: string;
-    quote: string;
-    poster: string;
-    date?: string;
-    video: { kind: string; src: string };
-  }[],
-) {
-  const absolute = (path: string) => new URL(path, SITE_URL).toString();
-
+/** Person JSON-LD for the director — only on /about/. */
+export function directorJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@graph": items.map((item) => ({
-      "@type": "Review",
-      itemReviewed: { "@type": "Organization", name: contacts.brand, url: SITE_URL },
-      author: {
-        "@type": "Person",
-        name: item.name,
-        jobTitle: item.role,
-        worksFor: { "@type": "Organization", name: item.company },
-      },
-      reviewBody: item.quote,
-      ...(item.date ? { datePublished: item.date } : {}),
-      associatedMedia: {
-        "@type": "VideoObject",
-        name: `${item.name}, ${item.company}`,
-        description: item.quote,
-        thumbnailUrl: absolute(item.poster),
-        ...(item.video.kind === "file"
-          ? { contentUrl: absolute(item.video.src) }
-          : { embedUrl: item.video.src }),
-        ...(item.date ? { uploadDate: item.date } : {}),
-      },
-    })),
+    "@type": "Person",
+    name: "Аслан Айткулов",
+    jobTitle: locale === "kz" ? "InsightIT директоры" : "Директор InsightIT",
+    image: `${SITE_URL}/team/aslan.jpg`,
+    url: `${SITE_URL}/${locale}/about/`,
+    telephone: contacts.phone,
+    worksFor: { "@id": ORGANIZATION_ID },
   };
 }
