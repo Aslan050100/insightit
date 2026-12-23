@@ -32,7 +32,7 @@ npm run start
 ## ✅ Уже интегрировано (реальные данные)
 - **Логотипы клиентов** (27 шт.) — `public/clients/`, данные в `src/content/data/clients.ts`.
   Показаны на главной (маркиза «НАМ ДОВЕРЯЮТ · 50+») и на `/cases` (сетка). Нормализованы в белый (`brightness-0 invert`).
-- **Сертификат amoCRM** — `public/brand/amocrm-certificate.jpg`, на странице `/about`.
+- **Сертификаты партнёра** — сканы в `public/brand/certificates/`, подписи и порядок в `src/content/data/certificates.ts`. Карусель на `/about` и на главной.
 
 ## ⚠️ Заменить реальными данными (сейчас — заглушки)
 1. **Логотип InsightIT** — `src/components/shared/Logo.tsx` (SVG-плейсхолдер). Присланные файлы оказались логотипами Mereketoi, не InsightIT. Нужен реальный логотип InsightIT → `public/brand/`.

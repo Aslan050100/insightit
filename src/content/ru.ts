@@ -84,7 +84,7 @@ export const ru = {
     "eyebrow": "InsightIT",
     "title": "Кто мы",
     "teamTitle": "Команда",
-    "certTitle": "Сертификат партнёра Bitrix24",
+    "certTitle": "Сертификаты партнёра",
     "certLink": "Карточка партнёра на bitrix24.kz"
   },
 
@@ -209,6 +209,13 @@ export const ru = {
     openLetter: "Открыть письмо",
     altReview: "отзыв",
     altLetter: "рекомендательное письмо",
+  },
+
+  certificates: {
+    open: "Открыть сертификат",
+    prev: "Предыдущие сертификаты",
+    next: "Следующие сертификаты",
+    alt: "сертификат партнёра InsightIT",
   },
 
   licensePricing: {
@@ -793,7 +800,7 @@ export const ru = {
     certsEyebrow: "Сертификаты",
     certsTitle: "Официальные статусы и партнёрства",
     certsSubtitle:
-      "Подтверждённая экспертиза в Bitrix24, 1С-Битрикс и amoCRM.",
+      "Подтверждённая экспертиза в Битрикс24, amoCRM, 1С-Битрикс, МойСклад, Wazzup и Сипуни.",
   },
 
   contactsPage: {

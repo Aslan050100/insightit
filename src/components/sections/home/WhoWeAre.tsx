@@ -4,6 +4,7 @@ import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { textLinkClass } from "@/components/shared/Button";
+import { CertificatesCarousel } from "@/components/sections/CertificatesCarousel";
 import { contacts } from "@/content/data/contacts";
 import { team } from "@/content/data/team";
 import { pick, type Locale } from "@/lib/i18n";
@@ -50,15 +51,14 @@ export function WhoWeAre({ locale, dict }: { locale: Locale; dict: Dictionary })
             </div>
           </div>
 
-          <div className="card-surface flex flex-col rounded-3xl p-6 sm:p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/cert-bitrix24.png"
-              alt={w.certTitle}
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-xl border border-line object-cover object-top"
+          <div className="card-surface flex min-w-0 flex-col rounded-3xl p-6 sm:p-8">
+            <h3 className="mb-3 font-heading text-xl font-bold text-text">{w.certTitle}</h3>
+            <CertificatesCarousel
+              single
+              locale={locale}
+              t={dict.certificates}
+              closeLabel={dict.common.close}
             />
-            <h3 className="mt-4 text-base font-semibold text-text">{w.certTitle}</h3>
             <a
               href={contacts.bitrix24PartnerUrl}
               target="_blank"

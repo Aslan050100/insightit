@@ -86,7 +86,7 @@ export const kz: Dictionary = {
     "eyebrow": "InsightIT",
     "title": "Біз кімбіз",
     "teamTitle": "Команда",
-    "certTitle": "Bitrix24 серіктесінің сертификаты",
+    "certTitle": "Серіктес сертификаттары",
     "certLink": "bitrix24.kz-тегі серіктес картасы"
   },
 
@@ -211,6 +211,13 @@ export const kz: Dictionary = {
     openLetter: "Хатты ашу",
     altReview: "пікір",
     altLetter: "ұсыныс хат",
+  },
+
+  certificates: {
+    open: "Сертификатты ашу",
+    prev: "Алдыңғы сертификаттар",
+    next: "Келесі сертификаттар",
+    alt: "InsightIT серіктес сертификаты",
   },
 
   licensePricing: {
@@ -795,7 +802,7 @@ export const kz: Dictionary = {
     certsEyebrow: "Сертификаттар",
     certsTitle: "Ресми мәртебелер мен серіктестіктер",
     certsSubtitle:
-      "Bitrix24, 1С-Битрикс пен amoCRM-дегі расталған тәжірибе.",
+      "Битрикс24, amoCRM, 1С-Битрикс, МойСклад, Wazzup және Сипуни бойынша расталған сараптама.",
   },
 
   contactsPage: {
