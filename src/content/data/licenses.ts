@@ -33,7 +33,8 @@ interface LicensePricing {
     defaultTier: string;
     defaultUsers: number;
     defaultMonths: number;
-    terms: { months: number; giftMonths: number }[];
+    /** months — название срока, payMonths — оплачиваются, totalMonths — доступ с подарком. */
+    terms: { months: number; payMonths: number; totalMonths: number }[];
     tiers: AmoTier[];
   };
 }

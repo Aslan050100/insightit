@@ -49,17 +49,18 @@ export function AmoCalculator({
 
   const rate = paidTier.pricePerUserMonth;
   const oldRate = receivedTier.pricePerUserMonth;
-  const total = rate === null ? null : rate * users * months;
-  const oldTotal = oldRate === null ? null : oldRate * users * months;
+  const term = terms.find((item) => item.months === months) ?? terms[0];
+  const total = rate === null ? null : rate * users * term.payMonths;
+  const oldTotal = oldRate === null ? null : oldRate * users * term.payMonths;
   const saving = total !== null && oldTotal !== null ? oldTotal - total : 0;
 
-  const giftOf = (term: (typeof terms)[number]) => (promoActive ? term.giftMonths : 0);
-  const term = terms.find((item) => item.months === months) ?? terms[0];
+  // Gift months are a standing offer, only the tier upgrade ends with the promo.
+  const giftOf = (item: (typeof terms)[number]) => item.totalMonths - item.payMonths;
   const gift = giftOf(term);
   const termLabel = (value: number) =>
-    value === 6 ? t.term6 : value === 12 ? t.term12 : value === 24 ? t.term24 : fill(t.termN, { n: value });
+    ({ 6: t.term6, 9: t.term9, 12: t.term12, 24: t.term24 })[value] ?? fill(t.termN, { n: value });
 
-  const message = fill(upgraded || gift > 0 ? t.waAmoPromo : t.waAmo, {
+  const message = fill(upgraded ? t.waAmoPromo : t.waAmo, {
     tier: pick(chosen.name, locale),
     users,
     term: termLabel(months),
@@ -121,7 +122,7 @@ export function AmoCalculator({
               value: item.months,
               label:
                 termLabel(item.months) +
-                (giftOf(item) > 0 ? ` ${fill(t.giftShort, { n: giftOf(item) })}` : ""),
+                (giftOf(item) > 0 ? ` · ${fill(t.giftShort, { n: giftOf(item) })}` : ""),
             }))}
           />
         </div>
@@ -145,7 +146,8 @@ export function AmoCalculator({
             )}
             <p className="mt-1 font-heading text-4xl font-bold text-text">{tenge(total)}</p>
             <p className="mt-2 text-sm text-text-muted">
-              {tenge(rate)} {t.perUserMonth}
+              {tenge(rate)} {t.perUserMonth} × {fill(t.usersCount, { n: users })} ×{" "}
+              {fill(t.termN, { n: term.payMonths })}
             </p>
             {saving > 0 && (
               <p className="mt-2 text-base font-semibold text-accent">
@@ -161,15 +163,15 @@ export function AmoCalculator({
             {fill(t.amoUpgrade, { from: pick(from.name, locale), to: pick(to.name, locale) })}
           </p>
         )}
+        {upgraded && (
+          <p className="mt-1 pl-6 text-sm text-text-muted">
+            {fill(t.promoUntil, { until: untilLabel(promo.endsAt, locale, true) })}
+          </p>
+        )}
         {gift > 0 && (
           <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-text">
             <Gift size={16} className="mt-0.5 shrink-0 text-accent" />
-            {fill(t.amoGift, { n: gift })}
-          </p>
-        )}
-        {(upgraded || gift > 0) && (
-          <p className="mt-3 text-sm text-text-muted">
-            {fill(t.promoUntil, { until: untilLabel(promo.endsAt, locale, true) })}
+            {fill(t.amoGift, { n: gift, pay: term.payMonths, total: term.totalMonths })}
           </p>
         )}
         <div className="mt-auto pt-6">

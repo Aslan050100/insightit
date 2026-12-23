@@ -37,7 +37,7 @@
     ]
   },
   "amocrm": {
-    "_readme": "pricePerUserMonth — цена за одного пользователя в месяц. Пока стоит null, калькулятор показывает «Цена по запросу». Впишите число, например 5000.",
+    "_readme": "pricePerUserMonth — цена за одного пользователя в месяц (null — «Цена по запросу»). terms: months — название срока, payMonths — за сколько месяцев клиент платит, totalMonths — сколько месяцев пользуется; разница — подарок.",
     "promo": {
       "endsAt": "2026-12-31",
       "upgradeFrom": "advanced",
@@ -48,25 +48,26 @@
     "defaultUsers": 5,
     "defaultMonths": 12,
     "terms": [
-      { "months": 6, "giftMonths": 0 },
-      { "months": 12, "giftMonths": 3 },
-      { "months": 24, "giftMonths": 7 }
+      { "months": 6, "payMonths": 6, "totalMonths": 7 },
+      { "months": 9, "payMonths": 8, "totalMonths": 10 },
+      { "months": 12, "payMonths": 10, "totalMonths": 13 },
+      { "months": 24, "payMonths": 18, "totalMonths": 25 }
     ],
     "tiers": [
       {
         "id": "basic",
         "name": { "ru": "Базовый", "kz": "Базалық" },
-        "pricePerUserMonth": null
+        "pricePerUserMonth": 5199
       },
       {
         "id": "advanced",
         "name": { "ru": "Расширенный", "kz": "Кеңейтілген" },
-        "pricePerUserMonth": null
+        "pricePerUserMonth": 9899
       },
       {
         "id": "professional",
         "name": { "ru": "Профессиональный", "kz": "Кәсіби" },
-        "pricePerUserMonth": null
+        "pricePerUserMonth": 15099
       }
     ]
   }
