@@ -41,7 +41,7 @@ export default async function CasesPage({
         <AuditButton locale={locale} place="hero" />
       </PageHero>
       <CasesGrid locale={locale} />
-      <ClientLogosWall dict={dict} />
+      <ClientLogosWall labels={dict.casesPage} />
     </>
   );
 }

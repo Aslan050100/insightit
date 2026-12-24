@@ -14,7 +14,7 @@ import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 import { organizationJsonLd } from "@/lib/jsonld";
-import { clientsCount } from "@/content/data/clients";
+import { clientsCountLabel } from "@/content/data/clients";
 import { licensePricing } from "@/content/data/licenses";
 import { getDictionary } from "@/content/dictionaries";
 import { isPromoActive } from "@/lib/promo";
@@ -39,12 +39,12 @@ const META: Record<Locale, { title: string; description: string }> = {
   ru: {
     title: "Внедрение Битрикс24 и CRM в Казахстане — InsightIT",
     description:
-      `От 150 000 ₸. Внедрение Bitrix24 / CRM за 7–14 дней, разработка сайтов и автоматизация продаж по всему Казахстану. Нам доверяют ${clientsCount} компаний.`,
+      `От 150 000 ₸. Внедрение Bitrix24 / CRM за 7–14 дней, разработка сайтов и автоматизация продаж по всему Казахстану. Нам доверяют ${clientsCountLabel} компаний.`,
   },
   kz: {
     title: "Битрикс24 және CRM-ді Қазақстанда енгізу — InsightIT",
     description:
-      `150 000 ₸-ден. Bitrix24 / CRM-ді 7–14 күнде енгізу, сайт әзірлеу және сатуды автоматтандыру. Бізге ${clientsCount} компания сенеді.`,
+      `150 000 ₸-ден. Bitrix24 / CRM-ді 7–14 күнде енгізу, сайт әзірлеу және сатуды автоматтандыру. Бізге ${clientsCountLabel} компания сенеді.`,
   },
 };
 

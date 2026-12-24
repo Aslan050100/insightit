@@ -766,7 +766,8 @@ export const kz: Dictionary = {
     subtitle:
       "Міндетке сай шешім таңдап, сандармен өрнектелетін нәтижеге жеткіземіз.",
     logosTitle: "Бізге сенеді",
-    logosSubtitle: "50-ден астам компания InsightIT-пен жұмыс істеп жатыр.",
+    logosSubtitle: "90+ компания InsightIT-пен жұмыс істеп жатыр.",
+    logosShowAll: "Барлығын көрсету",
   },
 
   aboutPage: {

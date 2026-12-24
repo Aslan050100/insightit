@@ -764,7 +764,8 @@ export const ru = {
     subtitle:
       "Подбираем решение под задачу и доводим до результата в цифрах.",
     logosTitle: "Нам доверяют",
-    logosSubtitle: "Более 50 компаний уже работают с InsightIT.",
+    logosSubtitle: "90+ компаний уже работают с InsightIT.",
+    logosShowAll: "Показать все",
   },
 
   aboutPage: {

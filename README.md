@@ -30,7 +30,7 @@ npm run start
 Чтобы изменить тексты — правьте `src/content/ru.ts` и `src/content/kz.ts` (ключи должны совпадать, иначе ошибка сборки).
 
 ## ✅ Уже интегрировано (реальные данные)
-- **Логотипы клиентов** (27 шт.) — `public/clients/`, данные в `src/content/data/clients.ts`.
+- **Логотипы клиентов** (50 шт.) — `public/clients/`, данные в `src/content/data/clients.ts`.
   Показаны на главной (маркиза «НАМ ДОВЕРЯЮТ · 50+») и на `/cases` (сетка). Нормализованы в белый (`brightness-0 invert`).
 - **Сертификаты партнёра** — сканы в `public/brand/certificates/`, подписи и порядок в `src/content/data/certificates.ts`. Карусель на `/about` и на главной.
 

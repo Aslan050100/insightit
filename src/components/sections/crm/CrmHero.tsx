@@ -7,7 +7,7 @@ import { AuditButton } from "@/components/shared/AuditButton";
 import { slideInRight } from "@/lib/animations";
 import { type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
-import { clientsCount } from "@/content/data/clients";
+import { clientsCountLabel } from "@/content/data/clients";
 
 export function CrmHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const c = dict.crmPage;
@@ -71,7 +71,7 @@ export function CrmHero({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 </div>
                 <div className="h-10 w-px bg-line" />
                 <div>
-                  <div className="text-gradient font-heading text-2xl font-bold">{clientsCount}</div>
+                  <div className="text-gradient font-heading text-2xl font-bold">{clientsCountLabel}</div>
                   <p className="text-xs text-text-faint">
                     {locale === "ru" ? "довольных компаний" : "ризашы компания"}
                   </p>

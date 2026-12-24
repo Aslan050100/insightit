@@ -20,7 +20,9 @@ export function StatCounter({
   className,
 }: StatCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: false, margin: "-60px" });
+  // Vertical margin only: a horizontal one makes a narrow "0+" near the left
+  // edge of a phone count as out of view, which freezes the counter at 0.
+  const inView = useInView(ref, { once: false, margin: "-60px 0px" });
   const reduce = usePrefersReducedMotion();
   // Starts at the final value so the server-rendered/no-JS markup always
   // shows "50+", never "0+" (search engines and the first paint both read

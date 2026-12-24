@@ -345,6 +345,11 @@ body::after {
     0 12px 26px -14px rgba(16, 24, 38, 0.3);
 }
 
+:root[data-theme="light"] .logo-glass-dark,
+:root[data-theme="light"] .logo-glass-dark:hover {
+  background-color: #1b2540;
+}
+
 /* small glass chip (badges / pills) */
 .glass-chip {
   @apply backdrop-blur-md backdrop-saturate-150;

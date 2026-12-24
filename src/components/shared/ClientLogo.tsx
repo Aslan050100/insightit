@@ -16,6 +16,7 @@ export function ClientLogo({
     <div
       className={cn(
         "logo-glass flex h-14 items-center justify-center rounded-xl px-5",
+        client.darkPlate && "logo-glass-dark",
         className,
       )}
     >

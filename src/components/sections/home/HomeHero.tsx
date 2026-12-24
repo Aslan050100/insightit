@@ -10,7 +10,7 @@ import { AuditButton } from "@/components/shared/AuditButton";
 import { pick, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
 import { contacts, waMessages } from "@/content/data/contacts";
-import { clientsCount } from "@/content/data/clients";
+import { clientsCount, clientsCountLabel, clientsCountSuffix } from "@/content/data/clients";
 
 export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const h = dict.hero;
@@ -85,7 +85,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
                 </span>
                 <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted">
                   <Users size={14} className="text-accent" />
-                  {clientsCount} {h.trustClients}
+                  {clientsCountLabel} {h.trustClients}
                 </span>
               </div>
             </MotionStaggerItem>
@@ -108,7 +108,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
 
             <div className="card-surface absolute right-2 top-6 rounded-2xl px-5 py-4">
               <div className="text-gradient font-heading text-3xl font-bold">
-                <StatCounter value={clientsCount} />
+                <StatCounter value={clientsCount} suffix={clientsCountSuffix} />
               </div>
               <p className="mt-1 text-xs text-text-muted">
                 {locale === "ru" ? "компаний нам доверяют" : "компания бізге сенеді"}
