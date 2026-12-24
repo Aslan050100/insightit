@@ -132,7 +132,11 @@ export function Bitrix24Calculator({
             </p>
           )}
           <div className="mt-auto pt-6">
-            <InvoiceButton label={t.invoice} message={message} />
+            <InvoiceButton
+              label={t.invoice}
+              message={message}
+              calc={{ product: "bitrix24", tariff: tier.id, period: period }}
+            />
           </div>
         </div>
       </div>

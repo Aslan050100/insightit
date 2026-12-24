@@ -20,8 +20,8 @@ const TITLES = {
   kz: "Битрикс24 және 1С бойынша абоненттік IT-қолдау — InsightIT",
 };
 const DESCRIPTIONS = {
-  ru: "От 100 000 ₸/мес. Абонентское обслуживание Bitrix24, 1С, сайтов и серверов: быстрое реагирование и прозрачные тарифы по всему Казахстану.",
-  kz: "100 000 ₸/ай-дан. Bitrix24, 1С, сайт пен серверлерге абоненттік қызмет: жылдам әрекет және ашық тарифтер, Қазақстан бойынша.",
+  ru: "Абонентское обслуживание Bitrix24, 1С, сайтов и серверов: быстрое реагирование и понятный объём работ. По всему Казахстану.",
+  kz: "Bitrix24, 1С, сайт пен серверлерге абоненттік қызмет: жылдам әрекет және түсінікті жұмыс көлемі. Қазақстан бойынша.",
 };
 
 export const generateMetadata = pageMeta("support", TITLES, DESCRIPTIONS);
@@ -36,8 +36,6 @@ export default async function SupportPage({
   const dict = getDictionary(locale);
   const content = dict.supportPage;
 
-  const basicPrice = supportTiers.find((t) => t.id === "sup-basic")?.priceValue;
-
   return (
     <>
       <JsonLd
@@ -45,7 +43,6 @@ export default async function SupportPage({
           name: TITLES[locale],
           description: DESCRIPTIONS[locale],
           url: `https://insightit.kz/${locale}/support/`,
-          priceValue: basicPrice,
         })}
       />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: dict.nav.support, path: "support" }])} />

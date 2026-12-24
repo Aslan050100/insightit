@@ -4,9 +4,10 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { MessageCircle, Check, Loader2, ChevronDown } from "lucide-react";
 import { contacts } from "@/content/data/contacts";
+import { applyAdMark } from "@/lib/adSource";
 import { waLink } from "@/lib/links";
 import { submitLead } from "@/lib/lead";
-import { track, trackMetaLead } from "@/lib/track";
+import { track, trackLeadForm, trackMetaLead } from "@/lib/track";
 import { formatPhoneMask, isPhoneComplete } from "@/lib/phone";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -61,6 +62,7 @@ export function ContactForm({
 
     if (res.ok) {
       track("lead_form_submit", { form: "contact" });
+      trackLeadForm("contact");
       trackMetaLead();
       setStatus("success");
       return;
@@ -78,7 +80,7 @@ export function ContactForm({
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(waLink(contacts.whatsapp, lines), "_blank", "noopener,noreferrer");
+    window.open(applyAdMark(waLink(contacts.whatsapp, lines)), "_blank", "noopener,noreferrer");
     setStatus("idle");
   }
 

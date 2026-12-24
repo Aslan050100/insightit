@@ -18,7 +18,10 @@
             ? "kz"
             : "ru";
 
-        window.location.replace("./" + locale + "/");
+        // Keep gclid, yclid and utm_*: ads may lead to the bare domain.
+        window.location.replace(
+          "./" + locale + "/" + window.location.search + window.location.hash,
+        );
       })();
     </script>
     <noscript>

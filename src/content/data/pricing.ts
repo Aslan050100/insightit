@@ -4,9 +4,6 @@ export interface PricingTier {
   id: string;
   name: Localized;
   price: Localized;
-  /** Numeric "from" price in tenge, for computed totals and JSON-LD Offer
-   * (see CODEX_TASKS P1-4/P1-6). Omitted for "по запросу" tiers. */
-  priceValue?: number;
   tagline: Localized;
   features: Localized[];
   highlighted?: boolean;
@@ -17,8 +14,7 @@ export const websiteTiers: PricingTier[] = [
   {
     id: "landing",
     name: { ru: "Лендинг", kz: "Лендинг" },
-    price: { ru: "от 100 000 ₸", kz: "100 000 ₸-ден" },
-    priceValue: 100000,
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "5–10 дней · одна страница", kz: "5–10 күн · бір бет" },
     features: [
       { ru: "Одностраничный сайт под рекламу", kz: "Жарнамаға арналған бір беттік сайт" },
@@ -30,7 +26,7 @@ export const websiteTiers: PricingTier[] = [
   {
     id: "corporate",
     name: { ru: "Корпоративный сайт", kz: "Корпоративтік сайт" },
-    price: { ru: "от 250 000 ₸", kz: "250 000 ₸-ден" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "10–20 дней · до 10 страниц", kz: "10–20 күн · 10 бетке дейін" },
     highlighted: true,
     features: [
@@ -43,7 +39,7 @@ export const websiteTiers: PricingTier[] = [
   {
     id: "ecommerce",
     name: { ru: "Интернет-магазин", kz: "Интернет-дүкен" },
-    price: { ru: "от 400 000 ₸", kz: "400 000 ₸-ден" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "14–30 дней · каталог и оплата", kz: "14–30 күн · каталог пен төлем" },
     features: [
       { ru: "Каталог, корзина и онлайн-оплата", kz: "Каталог, себет және онлайн-төлем" },
@@ -59,8 +55,7 @@ export const oneCTiers: PricingTier[] = [
   {
     id: "onec-basic",
     name: { ru: "Базовый", kz: "Базалық" },
-    price: { ru: "от 350 000 ₸", kz: "350 000 ₸-ден" },
-    priceValue: 350000,
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "Односторонний обмен", kz: "Бір жақты алмасу" },
     features: [
       { ru: "Выгрузка товаров и заказов из 1С", kz: "1С-тен тауар мен тапсырыс жүктеу" },
@@ -72,7 +67,7 @@ export const oneCTiers: PricingTier[] = [
   {
     id: "onec-business",
     name: { ru: "Бизнес", kz: "Бизнес" },
-    price: { ru: "от 600 000 ₸", kz: "600 000 ₸-ден" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "Двусторонний обмен", kz: "Екі жақты алмасу" },
     highlighted: true,
     features: [
@@ -85,7 +80,7 @@ export const oneCTiers: PricingTier[] = [
   {
     id: "onec-custom",
     name: { ru: "Индивидуальный", kz: "Жеке" },
-    price: { ru: "по запросу", kz: "сұраныс бойынша" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "Сложные проекты", kz: "Күрделі жобалар" },
     features: [
       { ru: "Несколько систем и баз", kz: "Бірнеше жүйе мен база" },
@@ -100,8 +95,7 @@ export const supportTiers: PricingTier[] = [
   {
     id: "sup-basic",
     name: { ru: "Базовый", kz: "Базалық" },
-    price: { ru: "от 100 000 ₸/мес", kz: "100 000 ₸/ай-дан" },
-    priceValue: 100000,
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "До 10 часов в месяц", kz: "Айына 10 сағатқа дейін" },
     features: [
       { ru: "Стандартные задачи и правки", kz: "Стандартты тапсырмалар мен түзетулер" },
@@ -112,7 +106,7 @@ export const supportTiers: PricingTier[] = [
   {
     id: "sup-business",
     name: { ru: "Бизнес", kz: "Бизнес" },
-    price: { ru: "от 200 000 ₸/мес", kz: "200 000 ₸/ай-дан" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "До 20 часов в месяц", kz: "Айына 20 сағатқа дейін" },
     highlighted: true,
     features: [
@@ -124,7 +118,7 @@ export const supportTiers: PricingTier[] = [
   {
     id: "sup-enterprise",
     name: { ru: "Enterprise", kz: "Enterprise" },
-    price: { ru: "по запросу", kz: "сұраныс бойынша" },
+    price: { ru: "По запросу", kz: "Сұраныс бойынша" },
     tagline: { ru: "SLA и крупная инфраструктура", kz: "SLA мен ірі инфрақұрылым" },
     features: [
       { ru: "SLA с гарантией времени реакции", kz: "Реакция уақытына кепілдік SLA" },

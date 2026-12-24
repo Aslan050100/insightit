@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,6 +17,7 @@ import type { Dictionary } from "@/content/dictionaries";
 import { useScrolled } from "@/hooks/useScrolled";
 import { textLinkClass } from "@/components/shared/Button";
 import { AuditButton } from "@/components/shared/AuditButton";
+import { NavDropdown } from "./NavDropdown";
 import { cn } from "@/lib/utils";
 
 const headerIconClass =
@@ -32,6 +33,15 @@ const NAV = [
   { key: "reviews", href: "/reviews" },
   { key: "about", href: "/about" },
 ] as const;
+
+/** Sub-items of «Сервисы», shown right before the item with key SERVICES_BEFORE. */
+const SERVICES = [
+  { key: "moysklad", href: "/moysklad" },
+  { key: "sipuni", href: "/sipuni" },
+  { key: "wazzup", href: "/wazzup" },
+  { key: "binotel", href: "/binotel" },
+] as const;
+const SERVICES_BEFORE = "cases";
 
 export function Header({
   locale,
@@ -55,7 +65,8 @@ export function Header({
           : "border-b border-white/5",
       )}
     >
-      <Container>
+      {/* Wider than the page: nine menu items do not fit into the page column. */}
+      <Container className="xl:max-w-[80rem]">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <Link href={localizedHref(locale, "/")} aria-label="InsightIT" className="shrink-0">
             <Logo className="[&_img]:h-7 [&>span]:text-base sm:[&_img]:h-9 sm:[&>span]:text-lg" />
@@ -63,24 +74,35 @@ export function Header({
 
           <nav className="hidden items-center xl:flex">
             {NAV.map((item) => (
-              <Link
-                key={item.key}
-                href={localizedHref(locale, item.href)}
-                className={cn(
-                  "group relative rounded-full px-2.5 py-2 text-center text-sm font-medium leading-tight transition-colors",
-                  isActive(item.href) ? "text-text" : "text-text-muted hover:text-text",
-                  // Short labels like «О нас» must not break into two lines.
-                  dict.nav[item.key].length <= 8 && "whitespace-nowrap",
+              <Fragment key={item.key}>
+                {item.key === SERVICES_BEFORE && (
+                  <NavDropdown
+                    label={dict.nav.integrations}
+                    items={SERVICES.map((sub) => ({
+                      label: dict.nav[sub.key],
+                      href: localizedHref(locale, sub.href),
+                      active: isActive(sub.href),
+                    }))}
+                  />
                 )}
-              >
-                {dict.nav[item.key]}
-                <span
+                <Link
+                  href={localizedHref(locale, item.href)}
                   className={cn(
-                    "absolute inset-x-2.5 -bottom-px h-px bg-gradient-to-r from-accent to-accent-2 transition-all duration-300",
-                    isActive(item.href) ? "opacity-100" : "opacity-0 group-hover:opacity-60",
+                    "group relative rounded-full px-2 py-2 text-center text-sm font-medium leading-tight transition-colors",
+                    isActive(item.href) ? "text-text" : "text-text-muted hover:text-text",
+                    // Short labels like «О нас» must not break into two lines.
+                    dict.nav[item.key].length <= 8 && "whitespace-nowrap",
                   )}
-                />
-              </Link>
+                >
+                  {dict.nav[item.key]}
+                  <span
+                    className={cn(
+                      "absolute inset-x-2 -bottom-px h-px bg-gradient-to-r from-accent to-accent-2 transition-all duration-300",
+                      isActive(item.href) ? "opacity-100" : "opacity-0 group-hover:opacity-60",
+                    )}
+                  />
+                </Link>
+              </Fragment>
             ))}
           </nav>
 
@@ -156,19 +178,42 @@ export function Header({
             <Container>
               <nav className="flex flex-col gap-1 py-4">
                 {NAV.map((item) => (
-                  <Link
-                    key={item.key}
-                    href={localizedHref(locale, item.href)}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "rounded-xl px-4 py-3 text-sm font-medium transition-colors",
-                      isActive(item.href)
-                        ? "bg-surface-2 text-text"
-                        : "text-text-muted hover:bg-surface-2/60 hover:text-text",
+                  <Fragment key={item.key}>
+                    {item.key === SERVICES_BEFORE && (
+                      <div role="group" aria-label={dict.nav.integrations} className="px-4 py-3">
+                        <p className="text-sm font-medium text-text-muted">{dict.nav.integrations}</p>
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                          {SERVICES.map((sub) => (
+                            <Link
+                              key={sub.key}
+                              href={localizedHref(locale, sub.href)}
+                              onClick={() => setOpen(false)}
+                              className={cn(
+                                "flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-medium transition-colors",
+                                isActive(sub.href)
+                                  ? "border-accent/40 bg-surface-2 text-text"
+                                  : "text-text-muted hover:bg-surface-2/60 hover:text-text",
+                              )}
+                            >
+                              {dict.nav[sub.key]}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     )}
-                  >
-                    {dict.nav[item.key]}
-                  </Link>
+                    <Link
+                      href={localizedHref(locale, item.href)}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+                        isActive(item.href)
+                          ? "bg-surface-2 text-text"
+                          : "text-text-muted hover:bg-surface-2/60 hover:text-text",
+                      )}
+                    >
+                      {dict.nav[item.key]}
+                    </Link>
+                  </Fragment>
                 ))}
                 <div className="mt-1 flex items-center justify-between rounded-xl px-4 py-2.5">
                   <span className="text-sm font-medium text-text-muted">{dict.common.theme}</span>

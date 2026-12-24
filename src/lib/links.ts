@@ -1,8 +1,10 @@
 /** Builders for outbound contact deep-links (the primary conversion path). */
 
-export function waLink(phoneDigits: string, text?: string): string {
-  const base = `https://wa.me/${phoneDigits}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+import { withSiteMark } from "./adSource";
+
+/** `mark: false` — for messages that already name their source (the Instagram links page). */
+export function waLink(phoneDigits: string, text: string, { mark = true } = {}): string {
+  return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(mark ? withSiteMark(text) : text)}`;
 }
 
 export function telLink(phone: string): string {

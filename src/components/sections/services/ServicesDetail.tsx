@@ -19,10 +19,11 @@ export function ServicesDetail({ locale, dict }: { locale: Locale; dict: Diction
             const Icon = s.icon;
             const reversed = i % 2 === 1;
             const num = String(i + 1).padStart(2, "0");
-            const href = s.featured
-              ? localizedHref(locale, "/crm")
+            const hasPage = s.featured || s.slug === "moysklad";
+            const href = hasPage
+              ? localizedHref(locale, s.href)
               : localizedHref(locale, "/#contacts");
-            const ctaLabel = s.featured ? dict.common.learnMore : dict.common.discussProject;
+            const ctaLabel = hasPage ? dict.common.learnMore : dict.common.discussProject;
 
             return (
               <div

@@ -78,9 +78,24 @@ vercel --prod        # прод
 - `bitrix24.tiers` — `monthly` (помесячно), `yearlyPerMonth` (за месяц при оплате за год без акции), `yearlyPromoPerMonth` (то же по акции);
 - `amocrm.tiers[].pricePerUserMonth` — цена за пользователя в месяц; если `null`, на сайте «Цена по запросу»;
 - `amocrm.terms` — сроки: `payMonths` — за сколько месяцев клиент платит, `totalMonths` — сколько пользуется. Разница показывается как подарок и от даты акции не зависит;
+- `moysklad`, `wazzup`, `binotel` — цены вендоров для страниц `/moysklad/`, `/wazzup/`, `/binotel/`; пояснения — в строках `_readme`. У Sipuni цен в тенге нет, на странице «Цена по запросу»;
 - `promo.endsAt` у каждой системы — последний день акции. На следующий день (по времени Казахстана) акционные цены и половина баннера про эту систему скрываются сами, без пересборки.
 
 Процент в баннере и на кнопке — `bitrix24.promo.discountPercent`; сами цены он не пересчитывает.
+
+Цены наших услуг (внедрение, сайты, 1С, поддержка) на сайте не показываем — везде «По запросу».
+
+## Страницы сервисов
+
+Тексты `/moysklad/`, `/sipuni/`, `/wazzup/`, `/binotel/` — в `src/content/vendors/` (ru и kz рядом), общий шаблон — `src/components/sections/service/VendorPage.tsx`. Пункты меню «Сервисы» — массив `SERVICES` в `Header.tsx` и `Footer.tsx`.
+
+## Аналитика и реклама
+
+GTM `GTM-MZMDFQCQ`, GA4 `G-BX6Z6416PR`, Метрика `112712468`, пиксель Meta. Конверсии отправляет `trackConversion` из `src/lib/track.ts`: `lead_form` (в GA4 — `generate_lead`), `whatsapp_click`, `phone_click`, `calc_lead`. Старые цели `wa_click`, `tel_click`, `lead_form_submit` сохранены для истории: в рекламе используйте только новые, иначе одно действие посчитается дважды.
+
+GA4 пишет в свою очередь `gaLayer`, GTM — в `dataLayer`. Не объединяйте: одноимённые события GA4 запускали бы триггеры GTM второй раз. GA4 и Метрику внутрь GTM не добавляйте — они уже стоят в коде.
+
+Пометка источника в WhatsApp — `src/lib/adSource.ts`.
 
 ## Фото директора
 

@@ -22,6 +22,28 @@ export interface AmoTier {
   pricePerUserMonth: number | null;
 }
 
+export interface MoyskladTier {
+  id: string;
+  name: Localized;
+  /** ₸ в месяц; null — тариф продаётся только на год. */
+  monthly: number | null;
+  /** ₸ в месяц при оплате за год без акции; null — вендор цену не публикует. */
+  yearlyPerMonth: number | null;
+  yearlyPromoPerMonth: number;
+  /** Входит в тариф. */
+  employees: number;
+  points: number;
+  online: number;
+  /** Можно ли докупать сотрудников, точки и каналы. */
+  extendable: boolean;
+}
+
+export interface WazzupChannel {
+  id: string;
+  name: string;
+  tiers: { name: string; monthly: number; dialogs: number | null; writeFirst: boolean }[];
+}
+
 interface LicensePricing {
   bitrix24: {
     promo: { endsAt: string; discountPercent: number };
@@ -36,6 +58,27 @@ interface LicensePricing {
     /** months — название срока, payMonths — оплачиваются, totalMonths — доступ с подарком. */
     terms: { months: number; payMonths: number; totalMonths: number }[];
     tiers: AmoTier[];
+  };
+  moysklad: {
+    promo: { endsAt: string; discountPercent: number };
+    defaultTier: string;
+    /** ₸ в месяц за каждого сотрудника, точку продаж или канал сверх тарифа. */
+    option: number;
+    tiers: MoyskladTier[];
+  };
+  wazzup: {
+    terms: { months: number; discountPercent: number }[];
+    channels: WazzupChannel[];
+  };
+  binotel: {
+    tiers: {
+      name: string;
+      monthly: number;
+      lines: number;
+      numbers: number;
+      extraLine: number;
+      extraNumber: number;
+    }[];
   };
 }
 

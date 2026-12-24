@@ -42,21 +42,19 @@ export function localBusinessJsonLd(locale: Locale) {
       latitude: contacts.geo.lat,
       longitude: contacts.geo.lon,
     },
-    openingHours: locale === "ru" ? "Mo-Fr 10:00-19:00" : pick(contacts.hours, locale),
+    openingHours: "Mo-Fr 09:00-18:00",
   };
 }
 
-/** Service + Offer JSON-LD for a service page (/crm/, /1c/, /amocrm/, /web/, /support/). */
+/** Service JSON-LD for a service page (/crm/, /1c/, /amocrm/, /web/, /support/). */
 export function serviceJsonLd({
   name,
   description,
   url,
-  priceValue,
 }: {
   name: string;
   description: string;
   url: string;
-  priceValue?: number;
 }) {
   return {
     "@context": "https://schema.org",
@@ -66,16 +64,6 @@ export function serviceJsonLd({
     url,
     provider: { "@type": "Organization", name: contacts.brand, url: SITE_URL },
     areaServed: "Kazakhstan",
-    ...(priceValue
-      ? {
-          offers: {
-            "@type": "Offer",
-            priceCurrency: "KZT",
-            price: priceValue,
-            url,
-          },
-        }
-      : {}),
   };
 }
 

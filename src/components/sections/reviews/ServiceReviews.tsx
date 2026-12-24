@@ -15,20 +15,26 @@ export function ServiceReviews({
   locale,
   dict,
   service,
+  fallback,
 }: {
   locale: Locale;
   dict: Dictionary;
   service: ReviewService;
+  /** Fills empty slots when the service has fewer than three reviews. */
+  fallback?: ReviewService;
 }) {
   const t = dict.reviews;
   const all = getReviews(locale);
   // One of each type first, so that letters do not push out videos.
-  const byType = [all.video, all.text, all.letter].map((items) =>
-    items.filter((item) => item.services.includes(service)),
-  );
-  const tagged = Array.from({ length: LIMIT }, (_, i) => byType.flatMap((items) => items[i] ?? [])).flat();
+  const tag = (name: ReviewService) => {
+    const byType = [all.video, all.text, all.letter].map((items) =>
+      items.filter((item) => item.services.includes(name)),
+    );
+    return Array.from({ length: LIMIT }, (_, i) => byType.flatMap((items) => items[i] ?? [])).flat();
+  };
+  const tagged = [...tag(service), ...(fallback ? tag(fallback) : [])];
   const real = tagged.filter((item) => !item.placeholder);
-  const shown = new Set((real.length > 0 ? real : tagged).slice(0, LIMIT).map((item) => item.id));
+  const shown = new Set([...new Set((real.length > 0 ? real : tagged).map((item) => item.id))].slice(0, LIMIT));
   if (shown.size === 0) return null;
 
   const letters = all.letter.filter((item) => shown.has(item.id));

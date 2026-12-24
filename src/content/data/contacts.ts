@@ -28,8 +28,8 @@ export const contacts = {
   /** Geocoded coordinates of the office (проспект Абая, 68) for the map embed. */
   geo: { lat: 43.2388787, lon: 76.9045975 },
   hours: {
-    ru: "Пн–Пт, 10:00–19:00",
-    kz: "Дс–Жм, 10:00–19:00",
+    ru: "Пн–Пт, 09:00–18:00",
+    kz: "Дс–Жм, 09:00–18:00",
   } satisfies Localized,
 };
 

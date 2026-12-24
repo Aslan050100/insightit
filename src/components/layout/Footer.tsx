@@ -5,7 +5,7 @@ import { Logo } from "@/components/shared/Logo";
 import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { localizedHref, pick, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
-import { contacts } from "@/content/data/contacts";
+import { contacts, waMessages } from "@/content/data/contacts";
 import { waLink, telLink, mailLink, tgLink, igLink } from "@/lib/links";
 import { TrackedLink } from "@/components/shared/TrackedLink";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,13 @@ const NAV = [
   { key: "contacts", href: "/#contacts" },
 ] as const;
 
+const SERVICES = [
+  { key: "moysklad", href: "/moysklad" },
+  { key: "sipuni", href: "/sipuni" },
+  { key: "wazzup", href: "/wazzup" },
+  { key: "binotel", href: "/binotel" },
+] as const;
+
 const socialClass =
   "flex h-9 w-9 items-center justify-center rounded-full border border-line-strong text-text-muted transition-colors hover:border-accent/40 hover:text-text";
 
@@ -40,7 +47,7 @@ export function Footer({
     <footer className="relative border-t border-line bg-surface-1/40">
       <Container>
         <div className="grid gap-10 py-14 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-muted">
               {dict.footer.tagline}
@@ -51,7 +58,7 @@ export function Footer({
                 goal="wa_click"
                 trackParams={{ place: "footer" }}
                 className={socialClass}
-                href={waLink(contacts.whatsapp)}
+                href={waLink(contacts.whatsapp, pick(waMessages.general, locale))}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -91,7 +98,23 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="md:col-span-2">
+            <h3 className="text-sm font-semibold text-text">{dict.nav.integrations}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {SERVICES.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={localizedHref(locale, item.href)}
+                    className="text-sm text-text-muted transition-colors hover:text-text"
+                  >
+                    {dict.nav[item.key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
             <h3 className="text-sm font-semibold text-text">{dict.footer.contactsTitle}</h3>
             <ul className="mt-4 space-y-3 text-sm text-text-muted">
               <li>

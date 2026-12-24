@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
+import { GoogleTagManagerHead, GoogleTagManagerNoscript } from "@/components/shared/GoogleTagManager";
+import { ConversionTracking } from "@/components/shared/ConversionTracking";
 import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 
 const inter = Inter({
@@ -27,19 +29,23 @@ export default function LinksLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="ru" className={`${inter.variable} ${manrope.variable}`}>
       <head>
+        <GoogleTagManagerHead />
         <MetaPixelHead />
       </head>
       <body className="min-h-screen bg-night text-text antialiased">
+        <GoogleTagManagerNoscript />
+        <ConversionTracking />
         <MetaPixelNoscript />
         {children}
+        {/* GA4 has its own queue: in the shared dataLayer its events would fire GTM triggers a second time. */}
         <Script
           id="gtag-js"
           strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-BX6Z6416PR"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BX6Z6416PR&l=gaLayer"
         />
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          {`window.gaLayer = window.gaLayer || [];
+          function gtag(){gaLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-BX6Z6416PR');`}
         </Script>

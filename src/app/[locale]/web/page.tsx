@@ -19,8 +19,8 @@ const TITLES = {
   kz: "Сайт әзірлеу — Қазақстанда кілтпен, InsightIT",
 };
 const DESCRIPTIONS = {
-  ru: "От 100 000 ₸. Лендинги, корпоративные сайты и интернет-магазины под задачи бизнеса: быстрые, адаптивные, интегрированные с Bitrix24 / CRM. По Казахстану.",
-  kz: "100 000 ₸-ден. Бизнес міндеттеріне сай лендинг, корпоративтік сайт және интернет-дүкен: жылдам, адаптив, Bitrix24 / CRM-мен интеграцияланған.",
+  ru: "Лендинги, корпоративные сайты и интернет-магазины под задачи бизнеса: быстрые, адаптивные, интегрированные с Bitrix24 / CRM. По Казахстану.",
+  kz: "Бизнес міндеттеріне сай лендинг, корпоративтік сайт және интернет-дүкен: жылдам, адаптив, Bitrix24 / CRM-мен интеграцияланған.",
 };
 
 export const generateMetadata = pageMeta("web", TITLES, DESCRIPTIONS);
@@ -34,8 +34,6 @@ export default async function WebPage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
 
-  const landingPrice = websiteTiers.find((t) => t.id === "landing")?.priceValue;
-
   return (
     <>
       <JsonLd
@@ -43,7 +41,6 @@ export default async function WebPage({
           name: TITLES[locale],
           description: DESCRIPTIONS[locale],
           url: `https://insightit.kz/${locale}/web/`,
-          priceValue: landingPrice,
         })}
       />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: dict.nav.websites, path: "web" }])} />

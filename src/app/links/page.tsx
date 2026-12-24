@@ -17,7 +17,7 @@ const LINKS: LinkItem[] = [
     label: "Бесплатный аудит",
     sub: "Напишите нам в WhatsApp",
     highlighted: true,
-    href: waLink("77004040032", "Здравствуйте! Я из Instagram, хочу бесплатный аудит."),
+    href: waLink("77004040032", "Здравствуйте! Я из Instagram, хочу бесплатный аудит.", { mark: false }),
     icon: MessageCircle,
   },
   {

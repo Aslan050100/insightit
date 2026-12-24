@@ -70,5 +70,60 @@
         "pricePerUserMonth": 15099
       }
     ]
+  },
+  "moysklad": {
+    "_readme": "Цены с moysklad.kz/subscription на 24.12.2026, ₸ в месяц. monthly — помесячно (null — тариф продаётся только на год), yearlyPromoPerMonth — при оплате за год по акции, yearlyPerMonth — за год без акции (null — у вендора не опубликовано, после акции кнопка «На год» скрывается). option — цена дополнительного сотрудника, точки продаж или канала онлайн-торговли.",
+    "promo": { "endsAt": "2026-12-29", "discountPercent": 25 },
+    "defaultTier": "professional",
+    "option": 4200,
+    "tiers": [
+      { "id": "free", "name": { "ru": "Бесплатный", "kz": "Тегін" }, "monthly": 0, "yearlyPerMonth": 0, "yearlyPromoPerMonth": 0, "employees": 5, "points": 2, "online": 3, "extendable": false },
+      { "id": "start", "name": { "ru": "Старт", "kz": "Старт" }, "monthly": null, "yearlyPerMonth": 2970, "yearlyPromoPerMonth": 2970, "employees": 1, "points": 1, "online": 0, "extendable": false },
+      { "id": "basic", "name": { "ru": "Базовый", "kz": "Базалық" }, "monthly": 8400, "yearlyPerMonth": null, "yearlyPromoPerMonth": 6300, "employees": 2, "points": 0, "online": 0, "extendable": true },
+      { "id": "professional", "name": { "ru": "Профессиональный", "kz": "Кәсіби" }, "monthly": 24600, "yearlyPerMonth": null, "yearlyPromoPerMonth": 18450, "employees": 5, "points": 0, "online": 0, "extendable": true },
+      { "id": "corporate", "name": { "ru": "Корпоративный", "kz": "Корпоративтік" }, "monthly": 58800, "yearlyPerMonth": null, "yearlyPromoPerMonth": 44100, "employees": 10, "points": 5, "online": 0, "extendable": true }
+    ]
+  },
+  "wazzup": {
+    "_readme": "Цены с wazzup-24.kz/pricing на 24.12.2026, ₸ за канал в месяц при помесячной оплате. dialogs: null — без лимита. writeFirst — менеджер может писать первым.",
+    "terms": [
+      { "months": 1, "discountPercent": 0 },
+      { "months": 6, "discountPercent": 10 },
+      { "months": 12, "discountPercent": 20 }
+    ],
+    "channels": [
+      { "id": "whatsapp", "name": "WhatsApp", "tiers": [
+        { "name": "Start", "monthly": 6000, "dialogs": 50, "writeFirst": true },
+        { "name": "Inbox", "monthly": 12000, "dialogs": 500, "writeFirst": false },
+        { "name": "Pro", "monthly": 24000, "dialogs": 500, "writeFirst": true },
+        { "name": "Max", "monthly": 36000, "dialogs": null, "writeFirst": true } ] },
+      { "id": "waba", "name": "WhatsApp Business API", "tiers": [
+        { "name": "WABA", "monthly": 36000, "dialogs": null, "writeFirst": true } ] },
+      { "id": "instagram", "name": "Instagram", "tiers": [
+        { "name": "Inbox", "monthly": 12000, "dialogs": 500, "writeFirst": false },
+        { "name": "Max", "monthly": 24000, "dialogs": null, "writeFirst": false } ] },
+      { "id": "telegram", "name": "Telegram", "tiers": [
+        { "name": "Start", "monthly": 6000, "dialogs": 50, "writeFirst": true },
+        { "name": "Inbox", "monthly": 12000, "dialogs": 500, "writeFirst": false },
+        { "name": "Pro", "monthly": 24000, "dialogs": 500, "writeFirst": true },
+        { "name": "Max", "monthly": 36000, "dialogs": null, "writeFirst": true } ] },
+      { "id": "telegram-bot", "name": "Telegram Bot", "tiers": [
+        { "name": "Free", "monthly": 0, "dialogs": 500, "writeFirst": false },
+        { "name": "Inbox", "monthly": 24000, "dialogs": null, "writeFirst": false } ] },
+      { "id": "viber", "name": "Viber", "tiers": [
+        { "name": "Start", "monthly": 6000, "dialogs": 50, "writeFirst": true },
+        { "name": "Inbox", "monthly": 12000, "dialogs": 500, "writeFirst": false },
+        { "name": "Pro", "monthly": 24000, "dialogs": 500, "writeFirst": true },
+        { "name": "Max", "monthly": 36000, "dialogs": null, "writeFirst": true } ] }
+    ]
+  },
+  "binotel": {
+    "_readme": "Цены с binotel.kz/tariffs на 24.12.2026, ₸ в месяц. extraLine и extraNumber — цена линии и номера сверх пакета.",
+    "tiers": [
+      { "name": "Lite", "monthly": 8000, "lines": 6, "numbers": 3, "extraLine": 400, "extraNumber": 1100 },
+      { "name": "Pro", "monthly": 15000, "lines": 10, "numbers": 6, "extraLine": 550, "extraNumber": 1100 },
+      { "name": "Pro+", "monthly": 21000, "lines": 10, "numbers": 6, "extraLine": 550, "extraNumber": 1100 },
+      { "name": "Enterprise", "monthly": 46000, "lines": 50, "numbers": 10, "extraLine": 400, "extraNumber": 1100 }
+    ]
   }
 }

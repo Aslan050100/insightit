@@ -12,6 +12,8 @@ import { GlassFilter } from "@/components/shared/GlassFilter";
 import { UtmCapture } from "@/components/shared/UtmCapture";
 import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { GoogleTagManagerHead, GoogleTagManagerNoscript } from "@/components/shared/GoogleTagManager";
+import { ConversionTracking } from "@/components/shared/ConversionTracking";
 import { MetaPixelHead, MetaPixelNoscript } from "@/components/shared/MetaPixel";
 import { organizationJsonLd } from "@/lib/jsonld";
 import { clientsCountLabel } from "@/content/data/clients";
@@ -39,12 +41,12 @@ const META: Record<Locale, { title: string; description: string }> = {
   ru: {
     title: "Внедрение Битрикс24 и CRM в Казахстане — InsightIT",
     description:
-      `От 150 000 ₸. Внедрение Bitrix24 / CRM за 7–14 дней, разработка сайтов и автоматизация продаж по всему Казахстану. Нам доверяют ${clientsCountLabel} компаний.`,
+      `Внедрение Bitrix24 / CRM за 7–14 дней, разработка сайтов и автоматизация продаж по всему Казахстану. Нам доверяют ${clientsCountLabel} компаний.`,
   },
   kz: {
     title: "Битрикс24 және CRM-ді Қазақстанда енгізу — InsightIT",
     description:
-      `150 000 ₸-ден. Bitrix24 / CRM-ді 7–14 күнде енгізу, сайт әзірлеу және сатуды автоматтандыру. Бізге ${clientsCountLabel} компания сенеді.`,
+      `Bitrix24 / CRM-ді 7–14 күнде енгізу, сайт әзірлеу және сатуды автоматтандыру. Бізге ${clientsCountLabel} компания сенеді.`,
   },
 };
 
@@ -104,6 +106,8 @@ export default async function LocaleLayout({
     <html
       lang={htmlLang[locale]}
       className={`${inter.variable} ${manrope.variable}`}
+      // Without it smooth scrolling stops halfway on links like /crm#crm-pricing.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -114,13 +118,16 @@ export default async function LocaleLayout({
               "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();",
           }}
         />
+        <GoogleTagManagerHead />
         <MetaPixelHead />
       </head>
       <body className="min-h-screen bg-night text-text antialiased pb-14 xl:pb-0">
+        <GoogleTagManagerNoscript />
         <MetaPixelNoscript />
         <JsonLd data={organizationJsonLd()} />
         <GlassFilter />
         <UtmCapture />
+        <ConversionTracking />
         <ScrollProgress />
         <PromoBanner
           locale={locale}
@@ -137,14 +144,15 @@ export default async function LocaleLayout({
         <Script id="bitrix24-crm-widget" strategy="afterInteractive">
           {`(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.kz/b27351276/crm/site_button/loader_1_56dniu.js');`}
         </Script>
+        {/* GA4 has its own queue: in the shared dataLayer its events would fire GTM triggers a second time. */}
         <Script
           id="gtag-js"
           strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-BX6Z6416PR"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BX6Z6416PR&l=gaLayer"
         />
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          {`window.gaLayer = window.gaLayer || [];
+          function gtag(){gaLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-BX6Z6416PR');`}
         </Script>

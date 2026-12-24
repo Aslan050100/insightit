@@ -1,22 +1,15 @@
-import { Check, Gift, MessageCircle, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Gift, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/shared/Section";
 import { Container } from "@/components/shared/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { AuditButton } from "@/components/shared/AuditButton";
 import { textLinkClass } from "@/components/shared/Button";
-import { TrackedLink } from "@/components/shared/TrackedLink";
-import { contacts } from "@/content/data/contacts";
-import { waLink } from "@/lib/links";
-import { type Locale } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
 
-const ASK_PRICE_TEXT: Record<Locale, (name: string) => string> = {
-  ru: (name) => `Здравствуйте! Подскажите цену лицензии ${name}.`,
-  kz: (name) => `Сәлеметсіз бе! ${name} лицензиясының бағасын айтыңызшы.`,
-};
-
-/** One implementation price + vendor licences (Bitrix24, amoCRM, МойСклад). */
+/** Implementation price on request + vendor licences (Bitrix24, amoCRM, МойСклад). */
 export function LicensesAndPrice({
   locale,
   dict,
@@ -37,9 +30,10 @@ export function LicensesAndPrice({
           <div className="card-surface card-accent grid gap-8 rounded-3xl p-6 sm:p-8 md:grid-cols-2">
             <div>
               <p className="text-sm text-text-muted">{l.priceLabel}</p>
-              <p className="text-gradient mt-2 font-heading text-4xl font-bold sm:text-5xl">
+              <p className="text-gradient mt-2 font-heading text-3xl font-bold sm:text-4xl">
                 {l.price}
               </p>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-text-muted">{l.priceText}</p>
               <AuditButton locale={locale} place="pricing" className="mt-6 w-full sm:w-auto" />
             </div>
             <div>
@@ -70,17 +64,13 @@ export function LicensesAndPrice({
               <h3 className="text-lg font-semibold text-text">{vendor.name}</h3>
               <p className="mt-2 flex-1 text-sm text-text-muted">{vendor.desc}</p>
               <p className="mt-4 text-sm font-medium text-text">{l.licenseNote}</p>
-              <TrackedLink
-                goal="wa_click"
-                trackParams={{ place: "license" }}
-                href={waLink(contacts.whatsapp, ASK_PRICE_TEXT[locale](vendor.name))}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={localizedHref(locale, vendor.href)}
                 className={`${textLinkClass} mt-3 self-start`}
               >
-                <MessageCircle size={15} />
-                {l.askPrice}
-              </TrackedLink>
+                {vendor.cta}
+                <ArrowRight size={15} />
+              </Link>
             </div>
           ))}
         </div>

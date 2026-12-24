@@ -175,7 +175,11 @@ export function AmoCalculator({
           </p>
         )}
         <div className="mt-auto pt-6">
-          <InvoiceButton label={t.invoice} message={message} />
+          <InvoiceButton
+            label={t.invoice}
+            message={message}
+            calc={{ product: "amocrm", tariff: chosen.id, period: `${months}_months` }}
+          />
         </div>
       </div>
     </div>

@@ -4,9 +4,10 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Check, Loader2, ArrowRight } from "lucide-react";
 import { submitLead } from "@/lib/lead";
-import { track, trackMetaLead } from "@/lib/track";
+import { track, trackLeadForm, trackMetaLead } from "@/lib/track";
 import { formatPhoneMask, isPhoneComplete } from "@/lib/phone";
 import { contacts } from "@/content/data/contacts";
+import { applyAdMark } from "@/lib/adSource";
 import { waLink } from "@/lib/links";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -63,6 +64,7 @@ export function QuickLeadForm({
 
     if (res.ok) {
       track("lead_form_submit", { form: formName });
+      trackLeadForm(formName);
       trackMetaLead();
       setStatus("success");
       onSuccess?.();
@@ -70,7 +72,7 @@ export function QuickLeadForm({
     }
 
     track("lead_form_error", { form: formName });
-    window.open(waLink(contacts.whatsapp, `${name} · ${phone}\n${waMessage}`), "_blank", "noopener,noreferrer");
+    window.open(applyAdMark(waLink(contacts.whatsapp, `${name} · ${phone}\n${waMessage}`)), "_blank", "noopener,noreferrer");
     setStatus("idle");
   }
 

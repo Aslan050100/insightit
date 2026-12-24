@@ -7,18 +7,20 @@ import { buttonVariants } from "@/components/shared/Button";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/content/dictionaries";
 
-/** Shared shell of both licence calculators: title, calculator, bonus, implementation CTA. */
+/** Shared shell of the licence calculators: title, calculator, bonus, implementation CTA. */
 export function PricingFrame({
   id,
   title,
   subtitle,
   dict,
+  bonus = dict.licensePricing.bonus,
   children,
 }: {
   id: string;
   title: string;
   subtitle: string;
   dict: Dictionary;
+  bonus?: string;
   children: ReactNode;
 }) {
   const t = dict.licensePricing;
@@ -32,7 +34,7 @@ export function PricingFrame({
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <p className="card-surface card-accent flex items-center gap-4 rounded-2xl p-6 text-base font-medium text-text">
             <Gift size={24} className="shrink-0 text-accent" />
-            {t.bonus}
+            {bonus}
           </p>
           <div className="card-surface rounded-2xl p-6">
             <a
