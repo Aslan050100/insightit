@@ -23,6 +23,7 @@ export default async function BinotelPage({
       dict={dict}
       slug="binotel"
       data={binotel}
+      reviewService="binotel"
       painIcons={[PhoneOff, Unplug, MicOff, PhoneMissed]}
       featureIcons={[PhoneCall, Users, Mic, PhoneMissed, ListTree, Megaphone]}
       workIcons={[KeyRound, Phone, ListTree, Workflow, GraduationCap, LifeBuoy]}

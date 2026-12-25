@@ -23,6 +23,7 @@ export default async function SipuniPage({
       dict={dict}
       slug="sipuni"
       data={sipuni}
+      reviewService="telephony"
       painIcons={[PhoneOff, PhoneMissed, MicOff, EyeOff]}
       featureIcons={[PhoneCall, Split, Mic, ListTree, ChartColumn, Megaphone]}
       workIcons={[KeyRound, Phone, ListTree, Workflow, GraduationCap, LifeBuoy]}

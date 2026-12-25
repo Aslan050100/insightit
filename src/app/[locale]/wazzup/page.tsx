@@ -23,6 +23,7 @@ export default async function WazzupPage({
       dict={dict}
       slug="wazzup"
       data={wazzup}
+      reviewService="wazzup"
       painIcons={[Inbox, UserX, EyeOff, Copy]}
       featureIcons={[MessagesSquare, Workflow, Send, Eye, BadgeCheck, Smartphone]}
       workIcons={[KeyRound, MessagesSquare, Settings2, Bot, GraduationCap, LifeBuoy]}

@@ -34,7 +34,12 @@ export function ServiceReviews({
   };
   const tagged = [...tag(service), ...(fallback ? tag(fallback) : [])];
   const real = tagged.filter((item) => !item.placeholder);
-  const shown = new Set([...new Set((real.length > 0 ? real : tagged).map((item) => item.id))].slice(0, LIMIT));
+  // Different companies first: one client may have a video, a text and a letter.
+  const varied = (items: typeof tagged) => {
+    const first = items.filter((item, i) => items.findIndex((x) => x.company === item.company) === i);
+    return [...first, ...items];
+  };
+  const shown = new Set([...new Set(varied(real.length > 0 ? real : tagged).map((item) => item.id))].slice(0, LIMIT));
   if (shown.size === 0) return null;
 
   const letters = all.letter.filter((item) => shown.has(item.id));

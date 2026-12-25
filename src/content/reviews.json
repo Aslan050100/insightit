@@ -5,7 +5,7 @@
       "name": "Камила",
       "company": "Sapa Dent",
       "role": { "ru": "Куратор лечения", "kz": "Емдеу кураторы" },
-      "service": ["bitrix24", "support"],
+      "service": ["bitrix24", "wazzup", "binotel", "support"],
       "video": "/reviews/video/sapa-dent.mp4",
       "poster": "/reviews/video/sapa-dent.webp",
       "orientation": "vertical",
@@ -16,7 +16,7 @@
       "name": "Оралхан",
       "company": "Ornek Decor",
       "role": { "ru": "Директор", "kz": "Директор" },
-      "service": ["bitrix24", "moysklad"],
+      "service": ["bitrix24", "moysklad", "wazzup", "binotel", "support"],
       "video": "/reviews/video/ornek-decor.mp4",
       "poster": "/reviews/video/ornek-decor.webp",
       "orientation": "vertical",
@@ -27,7 +27,7 @@
       "name": "Арайлым",
       "company": "Dveriline",
       "role": "",
-      "service": "bitrix24",
+      "service": ["bitrix24", "wazzup"],
       "video": "/reviews/video/dveriline.mp4",
       "poster": "/reviews/video/dveriline.webp",
       "orientation": "vertical",
@@ -38,7 +38,7 @@
       "name": "Зарина",
       "company": "Rabbit Canteen",
       "role": "",
-      "service": "bitrix24",
+      "service": ["bitrix24", "wazzup"],
       "video": "/reviews/video/rabbit-canteen.mp4",
       "poster": "/reviews/video/rabbit-canteen.webp",
       "orientation": "vertical",
@@ -55,7 +55,7 @@
       "logo": "/clients/i-like-blog.webp",
       "text": { "ru": "Сотрудничаем с InsightIT по вопросам сопровождения и работы с Bitrix24. Очень довольны качеством сервиса и уровнем обратной связи. Все вопросы решаются оперативно, коммуникация всегда четкая и конструктивная.\n\nОтдельно хотим отметить специалиста Аслана — всегда на связи, внимательно относится к запросам и помогает быстро найти решение.\n\nЦеним такой подход к работе 👍🏼", "kz": "InsightIT-пен Bitrix24-ті сүйемелдеу және онымен жұмыс істеу мәселелері бойынша ынтымақтасамыз. Сервис сапасына және кері байланыс деңгейіне өте ризамыз. Барлық сұрақ жедел шешіледі, коммуникация әрқашан анық әрі сындарлы.\n\nМаман Асланды ерекше атап өткіміз келеді: әрқашан байланыста, сұраныстарға мұқият қарайды және шешімді тез табуға көмектеседі.\n\nЖұмысқа осындай көзқарасты бағалаймыз 👍🏼" },
       "date": "",
-      "service": "bitrix24"
+      "service": ["bitrix24", "wazzup"]
     },
     {
       "firstName": "Василина",
@@ -68,7 +68,7 @@
         "kz": "\"InsightIT\" ЖШС-ға және оның басшысы Асланға тамаша әрі жедел жұмысы үшін алғыс айтқым келеді. Олар қызғалдақ сататын интернет-дүкенді енгізу жұмысын атқарды. Олардың жетілдірулерінің арқасында біз өте қысқа мерзімде 500-ге жуық тапсырысты жедел қабылдап, өңдеп, бере алдық. Алғаш рет жеткізу қызметі мен клиенттерге смс-хабарлама енгізілді. Көптеген клиентіміз тапсырыс қабылдау мен өңдеуге дайындығымыздың жоғары деңгейін атап өтті. Бәрі Асланның арқасында.\n\nТағы бір маңызды артықшылығы — оның жоғары жауапкершілігі: кез келген мәселені шешуге жедел қосылып, қысқа мерзімде кідіріссіз шешіп отырды.\n\n\"InsightIT\" ЖШС-ны барлығына ұсынамын."
       },
       "date": "",
-      "service": ["web", "bitrix24"]
+      "service": ["web", "bitrix24", "wazzup"]
     },
     {
       "firstName": "Магзумова Б. А.",
@@ -78,7 +78,7 @@
       "logo": "/clients/sapadent-kz.webp",
       "text": { "ru": "Сегодня заявки, звонки, переписка и записи пациентов ведутся в одной системе, а руководство видит результаты работы клиники в цифрах.\n\nОтдельно отмечаем подход команды InsightIT: быстро реагируют на обращения, сами предлагают решения, следят за лицензиями и балансами сервисов и заранее предупреждают о важных изменениях. Все доработки согласуют с нами и понятно объясняют сотрудникам.\n\nБлагодарим InsightIT за качественную работу и рекомендуем компанию как ответственного и профессионального партнёра.", "kz": "Бүгінде өтінімдер, қоңыраулар, хат алмасу және пациенттердің жазылуы бір жүйеде жүргізіледі, ал басшылық клиника жұмысының нәтижесін цифрмен көреді.\n\nInsightIT командасының көзқарасын ерекше атап өтеміз: сұраныстарға жылдам жауап береді, шешімдерді өздері ұсынады, лицензиялар мен сервистердің балансын қадағалайды және маңызды өзгерістер туралы алдын ала ескертеді. Барлық жетілдіруді бізбен келісіп, қызметкерлерге түсінікті етіп түсіндіреді.\n\nInsightIT-ке сапалы жұмысы үшін алғыс айтамыз және компанияны жауапты әрі кәсіби серіктес ретінде ұсынамыз." },
       "date": "2026-12-17",
-      "service": ["bitrix24", "support"]
+      "service": ["bitrix24", "wazzup", "binotel", "support"]
     }
   ],
   "letter": [
@@ -89,7 +89,7 @@
       "date": "2026-12-18",
       "file": "/reviews/letters/connected-home.webp",
       "preview": "/reviews/letters/connected-home-preview.webp",
-      "service": ["bitrix24", "support"]
+      "service": ["bitrix24", "wazzup", "telephony", "support"]
     },
     {
       "company": "Sapa Dent",
@@ -98,7 +98,7 @@
       "date": "2026-12-17",
       "file": "/reviews/letters/sapa-dent.webp",
       "preview": "/reviews/letters/sapa-dent-preview.webp",
-      "service": ["bitrix24", "support"]
+      "service": ["bitrix24", "wazzup", "binotel", "support"]
     },
     {
       "company": "MyDent",
@@ -107,7 +107,7 @@
       "date": "2026-12-17",
       "file": "/reviews/letters/mydent.webp",
       "preview": "/reviews/letters/mydent-preview.webp",
-      "service": ["amocrm", "support"]
+      "service": ["amocrm", "wazzup", "binotel", "support"]
     },
     {
       "company": "Canteen Group",
@@ -116,7 +116,7 @@
       "date": "2026-12-10",
       "file": "/reviews/letters/canteen-group.webp",
       "preview": "/reviews/letters/canteen-group-preview.webp",
-      "service": ["bitrix24", "support"]
+      "service": ["bitrix24", "wazzup"]
     }
   ]
 }
