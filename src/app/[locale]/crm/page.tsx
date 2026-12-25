@@ -1,14 +1,19 @@
 import { notFound } from "next/navigation";
+import { BookOpen, Database, ListChecks, Network, ShoppingCart, Workflow } from "lucide-react";
 import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionaries";
 import { pageMeta } from "@/lib/metadata";
 import { CrmHero } from "@/components/sections/crm/CrmHero";
 import { CrmSolution } from "@/components/sections/crm/CrmSolution";
+import { CrmEditionsCompare } from "@/components/sections/crm/CrmEditionsCompare";
 import { CrmFeatures } from "@/components/sections/crm/CrmFeatures";
 import { CrmIntegrations } from "@/components/sections/crm/CrmIntegrations";
 import { CrmTimeline } from "@/components/sections/crm/CrmTimeline";
 import { PricingFrame } from "@/components/sections/pricing/PricingFrame";
+import { Bitrix24BoxCalculator } from "@/components/sections/pricing/Bitrix24BoxCalculator";
 import { Bitrix24Calculator } from "@/components/sections/pricing/Bitrix24Calculator";
+import { Bitrix24Editions } from "@/components/sections/pricing/Bitrix24Editions";
+import { ServiceFeatures } from "@/components/sections/service/ServiceFeatures";
 import { ServiceReviews } from "@/components/sections/reviews/ServiceReviews";
 import { ContactSplit } from "@/components/sections/contacts/ContactSplit";
 import { CasesPreview } from "@/components/sections/home/CasesPreview";
@@ -23,8 +28,8 @@ const TITLES = {
   kz: "Bitrix24-ді Қазақстанда кілтпен енгізу — InsightIT",
 };
 const DESCRIPTIONS = {
-  ru: "Внедрение Bitrix24 под ключ за 7–14 дней: воронки, автоматизация, интеграции WhatsApp, Instagram и 1С. Обучение и поддержка в подарок.",
-  kz: "Bitrix24-ді кілтпен 7–14 күнде енгізу: воронка, автоматтандыру, WhatsApp, Instagram және 1С интеграциясы. Оқыту мен қолдау сыйға.",
+  ru: "Внедрение Bitrix24 под ключ за 7–14 дней, облачная и коробочная версия: воронки, автоматизация, WhatsApp, Instagram и 1С. Обучение и поддержка в подарок.",
+  kz: "Bitrix24-ді кілтпен 7–14 күнде енгізу, бұлттық және қораптық нұсқа: воронка, автоматтандыру, WhatsApp, Instagram және 1С. Оқыту мен қолдау сыйға.",
 };
 
 export const generateMetadata = pageMeta("crm", TITLES, DESCRIPTIONS);
@@ -59,12 +64,29 @@ export default async function CrmPage({
         subtitle={dict.licensePricing.bitrixSubtitle}
         dict={dict}
       >
-        <Bitrix24Calculator
-          locale={locale}
+        <Bitrix24Editions
           t={dict.licensePricing}
-          promoAtBuild={isPromoActive(licensePricing.bitrix24.promo.endsAt)}
+          cloud={
+            <Bitrix24Calculator
+              locale={locale}
+              t={dict.licensePricing}
+              promoAtBuild={isPromoActive(licensePricing.bitrix24.promo.endsAt)}
+            />
+          }
+          box={
+            <Bitrix24BoxCalculator
+              locale={locale}
+              t={dict.licensePricing}
+              promoAtBuild={isPromoActive(licensePricing.bitrix24box.promo.endsAt)}
+            />
+          }
         />
       </PricingFrame>
+      <CrmEditionsCompare dict={dict} />
+      <ServiceFeatures
+        content={dict.crmPage.boxFeatures}
+        icons={[Workflow, ListChecks, BookOpen, ShoppingCart, Database, Network]}
+      />
       <FaqSection eyebrow={dict.crmPage.faqEyebrow} title={dict.crmPage.faqTitle} items={dict.crmPage.faq} />
       <CasesPreview locale={locale} dict={dict} />
       <ServiceReviews locale={locale} dict={dict} service="bitrix24" />

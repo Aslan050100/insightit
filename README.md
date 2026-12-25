@@ -76,6 +76,7 @@ vercel --prod        # прод
 
 Всё в `src/content/pricing.json`:
 - `bitrix24.tiers` — `monthly` (помесячно), `yearlyPerMonth` (за месяц при оплате за год без акции), `yearlyPromoPerMonth` (то же по акции);
+- `bitrix24box` — коробочная версия: `price` (за год), `promoPrice` (по акции), `null` — «Цена по запросу»; `renewalPercent` — продление со 2-го года. Ссылка `/crm/#bitrix24-box` открывает страницу сразу на коробке;
 - `amocrm.tiers[].pricePerUserMonth` — цена за пользователя в месяц; если `null`, на сайте «Цена по запросу»;
 - `amocrm.terms` — сроки: `payMonths` — за сколько месяцев клиент платит, `totalMonths` — сколько пользуется. Разница показывается как подарок и от даты акции не зависит;
 - `moysklad`, `wazzup`, `binotel` — цены вендоров для страниц `/moysklad/`, `/wazzup/`, `/binotel/`; пояснения — в строках `_readme`. У Sipuni цен в тенге нет, на странице «Цена по запросу»;

@@ -16,8 +16,25 @@ function ScrollToTop() {
   useEffect(() => {
     // A link like /crm#crm-pricing must land on its section, not at the top.
     const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
-    else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (!target) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
+    // Fonts, images and late blocks above move the target while the page loads:
+    // keep it in place until the page settles or the visitor scrolls.
+    const align = () => target.scrollIntoView({ behavior: "instant" });
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    const stop = () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const timer = window.setTimeout(stop, 3000);
+    events.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    align();
+    return stop;
   }, []);
   return null;
 }

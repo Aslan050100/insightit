@@ -44,11 +44,27 @@ export interface WazzupChannel {
   tiers: { name: string; monthly: number; dialogs: number | null; writeFirst: boolean }[];
 }
 
+export interface Bitrix24BoxTier {
+  id: string;
+  name: Localized;
+  users: number;
+  /** ₸ за лицензию на год; null — «Цена по запросу». */
+  price: number | null;
+  promoPrice: number | null;
+}
+
 interface LicensePricing {
   bitrix24: {
     promo: { endsAt: string; discountPercent: number };
     defaultTier: string;
     tiers: Bitrix24Tier[];
+  };
+  bitrix24box: {
+    promo: { endsAt: string; discountPercent: number };
+    defaultTier: string;
+    /** Продление со 2-го года, процент от обычной цены. */
+    renewalPercent: number;
+    tiers: Bitrix24BoxTier[];
   };
   amocrm: {
     promo: { endsAt: string; upgradeFrom: string; upgradeTo: string; upgradeMinMonths: number };

@@ -36,6 +36,20 @@
       }
     ]
   },
+  "bitrix24box": {
+    "_readme": "Коробочная версия: цены за лицензию на 1 год, ₸. price — обычная цена, promoPrice — по акции; null — «Цена по запросу». renewalPercent — продление со 2-го года, процент от price: сумма на сайте считается сама. users — пользователей в редакции.",
+    "promo": { "endsAt": "2026-12-31", "discountPercent": 30 },
+    "defaultTier": "portal_50",
+    "renewalPercent": 30,
+    "tiers": [
+      { "id": "shop_crm", "name": { "ru": "Интернет-магазин + CRM", "kz": "Интернет-дүкен + CRM" }, "users": 12, "price": 679760, "promoPrice": 475832 },
+      { "id": "portal_50", "name": { "ru": "Корпоративный портал 50", "kz": "Корпоративтік портал 50" }, "users": 50, "price": 991800, "promoPrice": 694260 },
+      { "id": "portal_100", "name": { "ru": "Корпоративный портал 100", "kz": "Корпоративтік портал 100" }, "users": 100, "price": 1429120, "promoPrice": 1000384 },
+      { "id": "portal_250", "name": { "ru": "Корпоративный портал 250", "kz": "Корпоративтік портал 250" }, "users": 250, "price": 2177320, "promoPrice": 1524124 },
+      { "id": "portal_500", "name": { "ru": "Корпоративный портал 500", "kz": "Корпоративтік портал 500" }, "users": 500, "price": 3737520, "promoPrice": 2616264 },
+      { "id": "enterprise", "name": { "ru": "Энтерпрайз", "kz": "Энтерпрайз" }, "users": 1000, "price": null, "promoPrice": null }
+    ]
+  },
   "amocrm": {
     "_readme": "pricePerUserMonth — цена за одного пользователя в месяц (null — «Цена по запросу»). terms: months — название срока, payMonths — за сколько месяцев клиент платит, totalMonths — сколько месяцев пользуется; разница — подарок.",
     "promo": {
