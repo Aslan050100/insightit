@@ -89,6 +89,12 @@ vercel --prod        # прод
 
 Тексты `/moysklad/`, `/sipuni/`, `/wazzup/`, `/binotel/` — в `src/content/vendors/` (ru и kz рядом), общий шаблон — `src/components/sections/service/VendorPage.tsx`. Пункты меню «Сервисы» — массив `SERVICES` в `Header.tsx` и `Footer.tsx`.
 
+## Заявки и Битрикс24
+
+`public/api/lead.php` создаёт контакт (или находит по телефону) и сделку в воронке «Входящие заявки» (категория 23). `public/api/b24-deal-hook.php` принимает исходящий вебхук `ONCRMDEALADD` и переносит пометку из WhatsApp («(реклама Google)» и т. д.) в источник и UTM сделки Wazzup. Общие функции и константы — `b24-client.php`.
+
+Ключи — на сервере в `secrets/b24-webhook.php` рядом с `httpdocs`, образец в `secrets/b24-webhook.php.example`. Там же журналы: `leads-failed.log` — заявки, которые не попали в Битрикс24 (внести вручную), `b24.log` — работа обработчика.
+
 ## Аналитика и реклама
 
 GTM `GTM-MZMDFQCQ`, GA4 `G-BX6Z6416PR`, Метрика `112712468`, пиксель Meta. Конверсии отправляет `trackConversion` из `src/lib/track.ts`: `lead_form` (в GA4 — `generate_lead`), `whatsapp_click`, `phone_click`, `calc_lead`. Старые цели `wa_click`, `tel_click`, `lead_form_submit` сохранены для истории: в рекламе используйте только новые, иначе одно действие посчитается дважды.

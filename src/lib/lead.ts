@@ -1,3 +1,4 @@
+import { readCalcChoice } from "@/lib/calcChoice";
 import { readUtm } from "@/lib/utm";
 
 export interface LeadPayload {
@@ -17,12 +18,13 @@ export interface LeadPayload {
 
 /**
  * Sends a lead to our PHP endpoint (public/api/lead.php), which forwards it
- * to Bitrix24. A Next.js route handler can't do this on a static export
+ * to Bitrix24 as a deal. A Next.js route handler can't do this on a static export
  * (`output: "export"` drops API routes — see CODEX_TASKS P0-1), so this
  * hits a plain PHP script instead, same origin.
  *
- * Returns { ok: true } only when the lead was actually created in the CRM.
- * On any failure (network, validation, webhook not configured) returns
+ * Returns { ok: true } when the deal is created, or when Bitrix24 is down and
+ * the request is saved on the server (secrets/leads-failed.log).
+ * On any other failure (network, validation, webhook not configured) returns
  * { ok: false } so the caller can fall back to WhatsApp — no lead is lost.
  */
 export async function submitLead(
@@ -36,6 +38,7 @@ export async function submitLead(
         ...payload,
         url: typeof window !== "undefined" ? window.location.href : undefined,
         utm: readUtm(),
+        calc: readCalcChoice(),
       }),
     });
     const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;

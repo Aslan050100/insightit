@@ -1,16 +1,19 @@
 /** UTM capture for lead attribution (CODEX_TASKS P0-1). */
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
-type UtmKey = (typeof UTM_KEYS)[number];
+/** Ad click ids: with auto-tagging Google sends only these, without utm_*. */
+const CLICK_KEYS = ["gclid", "gbraid", "wbraid", "yclid"] as const;
+const KEYS = [...UTM_KEYS, ...CLICK_KEYS];
+type UtmKey = (typeof KEYS)[number];
 export type UtmParams = Partial<Record<UtmKey, string>>;
 
 const STORAGE_KEY = "insightit_utm";
 
 /**
- * Call once per page load. If the current URL carries utm_* params, stores
- * them for the rest of the session (first-touch attribution) so a lead
+ * Call once per page load. If the current URL carries utm_* params or an ad
+ * click id, stores them for the rest of the session so a lead
  * submitted several pages later still carries the campaign that brought the
- * visitor in. A page with no utm_* params leaves whatever was already
+ * visitor in. A page without them leaves whatever was already
  * stored untouched.
  */
 export function captureUtm(): void {
@@ -19,7 +22,7 @@ export function captureUtm(): void {
     const params = new URLSearchParams(window.location.search);
     const found: UtmParams = {};
     let any = false;
-    for (const key of UTM_KEYS) {
+    for (const key of KEYS) {
       const value = params.get(key);
       if (value) {
         found[key] = value;

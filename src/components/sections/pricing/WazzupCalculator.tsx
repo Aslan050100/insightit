@@ -144,6 +144,7 @@ export function WazzupCalculator({ t }: { t: Dictionary["licensePricing"] }) {
               label={t.invoice}
               message={message}
               calc={{ product: "wazzup", tariff: `${channel.id}_${tier.name.toLowerCase()}`, period: `${months}_months` }}
+              calcTitle={`Wazzup ${channel.name} ${tier.name} на ${months} мес.`}
             />
           </div>
         </div>

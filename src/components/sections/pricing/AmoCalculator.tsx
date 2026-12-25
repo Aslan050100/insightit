@@ -179,6 +179,7 @@ export function AmoCalculator({
             label={t.invoice}
             message={message}
             calc={{ product: "amocrm", tariff: chosen.id, period: `${months}_months` }}
+            calcTitle={`amoCRM ${chosen.name.ru} на ${months} мес., пользователей: ${users}`}
           />
         </div>
       </div>

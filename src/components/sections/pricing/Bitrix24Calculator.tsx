@@ -136,6 +136,7 @@ export function Bitrix24Calculator({
               label={t.invoice}
               message={message}
               calc={{ product: "bitrix24", tariff: tier.id, period: period }}
+              calcTitle={`Битрикс24 ${tier.name.ru} ${yearly ? "на год" : "помесячно"}`}
             />
           </div>
         </div>

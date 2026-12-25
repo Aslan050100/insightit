@@ -183,6 +183,7 @@ export function MoyskladCalculator({
               label={t.invoice}
               message={message}
               calc={{ product: "moysklad", tariff: tier.id, period: yearly ? "year" : "month" }}
+              calcTitle={`МойСклад ${tier.name.ru} ${yearly ? "на год" : "помесячно"}`}
             />
           </div>
         </div>
