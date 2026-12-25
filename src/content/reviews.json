@@ -92,6 +92,15 @@
       "service": ["bitrix24", "support"]
     },
     {
+      "company": "Sapa Dent",
+      "signer": "Магзумова Б. А.",
+      "role": { "ru": "Директор", "kz": "Директор" },
+      "date": "2026-12-17",
+      "file": "/reviews/letters/sapa-dent.webp",
+      "preview": "/reviews/letters/sapa-dent-preview.webp",
+      "service": ["bitrix24", "support"]
+    },
+    {
       "company": "MyDent",
       "signer": "Жарасбаев О. Н.",
       "role": { "ru": "Директор", "kz": "Директор" },
