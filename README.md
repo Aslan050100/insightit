@@ -58,7 +58,7 @@ vercel --prod        # прод
 
 Все отзывы — в `src/content/reviews.json`, три списка: `video`, `text`, `letter`. Скопируйте пример `{ … }`, поставьте запятую между записями, заполните поля. Порядок в файле = порядок на сайте. Ошибка в услуге, дате или ссылке остановит сборку с понятным сообщением.
 
-Общие поля: `company`; `role` (строка или `{ "ru": "…", "kz": "…" }`); `service` — `bitrix24`, `amocrm`, `1c`, `moysklad`, `wazzup`, `binotel`, `telephony`, `web`, `support`, `""` или несколько сразу: `["bitrix24", "support"]`. Отзывы сами появляются на странице своей услуги: `bitrix24` — `/crm/`, `amocrm` — `/amocrm/`, `moysklad`, `wazzup`, `binotel` — на одноимённых, `telephony` — `/sipuni/`.
+Общие поля: `company`; `role` (строка или `{ "ru": "…", "kz": "…" }`); `service` — `bitrix24`, `amocrm`, `1c`, `moysklad`, `wazzup`, `binotel`, `telephony`, `web`, `support`, `""` или несколько сразу: `["bitrix24", "support"]`. Отзывы сами появляются на странице своей услуги: `bitrix24` — `/crm/`, `amocrm` — `/amocrm/`, `moysklad`, `wazzup`, `binotel` — на одноимённых. На `/sipuni/` — отзывы по Битрикс24 без клиентов с другой телефонией (`binotel`, `telephony`).
 Необязательные: `"hidden": true` — запись не видна; `"placeholder": true` — пометка «Пример» (у реальных отзывов строку удалите).
 
 **Текстовый отзыв** (`text`): `firstName`, `lastName`, `text` (строка или ru/kz), `date` (`ГГГГ-ММ-ДД`), `logo` — файл из `public/reviews/logos/`, путь `"/reviews/logos/имя.webp"`.

@@ -16,19 +16,24 @@ export function ServiceReviews({
   dict,
   service,
   fallback,
+  exclude = [],
 }: {
   locale: Locale;
   dict: Dictionary;
   service: ReviewService;
   /** Fills empty slots when the service has fewer than three reviews. */
   fallback?: ReviewService;
+  /** Skips reviews that have any of these services. */
+  exclude?: ReviewService[];
 }) {
   const t = dict.reviews;
   const all = getReviews(locale);
   // One of each type first, so that letters do not push out videos.
   const tag = (name: ReviewService) => {
     const byType = [all.video, all.text, all.letter].map((items) =>
-      items.filter((item) => item.services.includes(name)),
+      items.filter(
+        (item) => item.services.includes(name) && !item.services.some((s) => exclude.includes(s)),
+      ),
     );
     return Array.from({ length: LIMIT }, (_, i) => byType.flatMap((items) => items[i] ?? [])).flat();
   };

@@ -38,7 +38,7 @@
       "name": "Зарина",
       "company": "Rabbit Canteen",
       "role": "",
-      "service": ["bitrix24", "wazzup"],
+      "service": ["bitrix24", "wazzup", "support"],
       "video": "/reviews/video/rabbit-canteen.mp4",
       "poster": "/reviews/video/rabbit-canteen.webp",
       "orientation": "vertical",
@@ -116,7 +116,7 @@
       "date": "2026-12-10",
       "file": "/reviews/letters/canteen-group.webp",
       "preview": "/reviews/letters/canteen-group-preview.webp",
-      "service": ["bitrix24", "wazzup"]
+      "service": ["bitrix24", "wazzup", "support"]
     }
   ]
 }

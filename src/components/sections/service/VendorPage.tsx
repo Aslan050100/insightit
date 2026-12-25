@@ -41,6 +41,7 @@ export function VendorPage({
   featureIcons,
   workIcons,
   reviewService = "bitrix24",
+  reviewsExclude,
   publicPrices = true,
   children,
 }: {
@@ -52,6 +53,7 @@ export function VendorPage({
   featureIcons: LucideIcon[];
   workIcons: LucideIcon[];
   reviewService?: ReviewService;
+  reviewsExclude?: ReviewService[];
   /** The vendor publishes prices in tenge: say where they come from. */
   publicPrices?: boolean;
   /** Licence calculator or price cards. */
@@ -108,7 +110,7 @@ export function VendorPage({
       <ServiceProcess locale={locale} content={content} steps={data.steps} />
       <ClientsMarquee dict={dict} />
       <CasesPreview locale={locale} dict={dict} />
-      <ServiceReviews locale={locale} dict={dict} service={reviewService} fallback="bitrix24" />
+      <ServiceReviews locale={locale} dict={dict} service={reviewService} fallback="bitrix24" exclude={reviewsExclude} />
       <FaqSection eyebrow={content.faqEyebrow} title={content.faqTitle} items={content.faq} />
       <div id="contacts" className="scroll-mt-16">
         <ContactSplit locale={locale} dict={dict} />

@@ -23,7 +23,8 @@ export default async function SipuniPage({
       dict={dict}
       slug="sipuni"
       data={sipuni}
-      reviewService="telephony"
+      // Clients with another telephony would look odd on the Sipuni page.
+      reviewsExclude={["binotel", "telephony"]}
       painIcons={[PhoneOff, PhoneMissed, MicOff, EyeOff]}
       featureIcons={[PhoneCall, Split, Mic, ListTree, ChartColumn, Megaphone]}
       workIcons={[KeyRound, Phone, ListTree, Workflow, GraduationCap, LifeBuoy]}
